@@ -9,14 +9,17 @@
 
 **BLEACH — Requiem of Souls** blends a dark, moonlit, Japanese editorial aesthetic (**Void `#070707`**, **Obsidian `#111111`**, **White `#F5F5F5`**, and restrained **Crimson `#B51224`**) with an interactive Three.js / React Three Fiber 3D courtyard experience.
 
-Visitors enter through a skippable cinematic opening and can freely explore the walled southern plaza of Seireitei using **mouse or touch alone**—clicking walkable flagstones to glide through **Seireimon Gate**, orbiting around monumental architecture, inspecting six interactive landmarks, and consulting an in-depth editorial archive that works seamlessly even on devices without WebGL.
+Visitors arrive through a brief skippable calligraphy curtain into a **4-act scroll-driven 3D landing experience (`/`)** before stepping directly into the walled southern plaza of Seireitei using **mouse or touch alone**—clicking walkable flagstones to glide through **Seireimon Gate**, orbiting around monumental architecture, inspecting six interactive landmarks, and consulting an in-depth editorial archive that works seamlessly even on devices without WebGL.
 
 ---
 
 ## 2. Features Implemented (Milestone 1)
 
 ### 3D World & Exploration (`/explore`, `/explore/seireitei`)
-- **Skippable Editorial Landing Intro (`/`)**: Dark Japanese calligraphy curtain (`死神・魂の鎮魂歌`), visible **Skip** control, instant bypass under `prefers-reduced-motion`, 5-realm teaser strip, and direct entry into 3D Seireitei or Archive Mode.
+- **4-Act Scroll-Driven 3D Landing Experience (`/`)**:
+  - Brief (~0.9 s) skippable Japanese calligraphy opening curtain (`死神・魂の鎮魂歌`) with instant bypass under `prefers-reduced-motion` and graceful atmospheric CSS fallback if WebGL is unavailable.
+  - Real-time Three.js / R3F landing canvas (`src/world/landing/`) choreographed via a zero-rerender 60 fps Catmull-Rom camera spline across four editorial acts: **Act I (Threshold)** levitating procedural 3D Zanpakuto, orbiting Reiatsu rings, and crimson slash ribbon before Seireimon; **Act II (Seireimon)** dramatic flythrough past the white gate along a glowing stone-lantern corridor; **Act III (Sanctuary)** low-angle sweep around Division Monoliths, suspended spectral blades, and moonbeams beneath the Full Moon; and **Act IV (Realms)** panoramic ascent framing the swirling GLSL Senkaimon Portal and oversized Full Moon above the Seireitei skyline.
+  - Smooth mouse parallax, damped scroll-velocity camera banking & Shunpo FOV surge, scroll-reactive 3D sakura/ember/ash particles, pointer-tracked 3D perspective `<TiltCard>` panels, a clickable right-edge **Chapter Rail** (`01–04`), and **live realm-hover Senkaimon lighting** that shifts 3D fog, rim lights, and vortex colors when hovering Seireitei, Rukongai, Hueco Mundo, Karakura Town, or Wandenreich.
 - **Stylized Moonlit Seireitei Courtyard**: Modular procedural architecture aligned 1:1 with canonical layout bounds (`src/data/seireitei-layout.ts`):
   - **Seireimon — White Southern Gate** spanning the 10 m imperial avenue opening in the Sekkiseki curtain wall.
   - **First Division — Taishado Hall** multi-tiered palace pavilion with backlit shoji screens.
@@ -73,7 +76,7 @@ All HUD panels, drawers, and modals strictly isolate pointer and wheel events so
 
 ### Five Core Systems
 1. **Foundation, Spatial Contract & State** (`src/types/`, `src/data/`, `src/stores/`) — Zod-validated schemas, canonical Seireitei bounds/obstacles/landmarks, lore datasets, and SSR-safe Zustand stores (`useWorldStore`, `useInteractionStore`, `useUiStore`).
-2. **3D Engine & Seireitei Scene** (`src/world/engine/`, `src/world/scenes/Seireitei/`, `src/world/lighting/`, `src/world/effects/`) — Persistent WebGL canvas, quality preset controller, camera state machine (`cinematic` / `explore` / `inspection`), procedural architecture, moonlit lighting, and particle systems.
+2. **3D Engine, Scroll Landing & Seireitei Scene** (`src/world/landing/`, `src/world/engine/`, `src/world/scenes/Seireitei/`, `src/world/lighting/`, `src/world/effects/`) — Scroll-choreographed 4-act landing canvas (`Landing3DCanvas`), persistent Explore WebGL canvas, quality preset controller, camera state machine (`cinematic` / `explore` / `inspection`), procedural architecture, moonlit lighting, and particle systems.
 3. **Navigation & Interaction Engine** (`src/world/navigation/`, `src/world/interactions/`) — Ground targeting, AABB obstacle pathing & camera pull-in (`GroundTargeting.ts`), raycast wall blockers (`PointAndClickController.tsx`), and 6 interactive landmark beacons (`InteractionManager.tsx`, `InteractionTarget.tsx`).
 4. **Explore Shell, HUD, Overlays & Audio** (`src/components/shell/`, `src/components/hud/`, `src/components/overlays/`, `src/lib/audio.ts`) — Persistent 3D viewport wrapper, responsive HUD, inspection drawer/bottom sheet, interactive SVG world map, settings modal, and procedural Web Audio synthesizer.
 5. **Editorial Archive Mode** (`src/components/archive/`, `src/app/characters|locations|zanpakuto|lore|about/`) — Zero-WebGL browsable encyclopedia linked directly to 3D landmarks.
@@ -88,7 +91,7 @@ g:\Projects\Bleach 3D\
 │   │   ├── layout.tsx               # Fonts, Void dark shell, fan-project metadata
 │   │   ├── globals.css              # Design tokens, editorial utilities, reduced-motion rules
 │   │   ├── icon.svg & favicon.ico   # Void/Crimson BleachMark site icons
-│   │   ├── page.tsx                 # Skippable Landing Intro
+│   │   ├── page.tsx                 # 4-Act Scroll-Driven 3D Landing Experience
 │   │   ├── explore/
 │   │   │   ├── page.tsx             # Redirects/mounts Seireitei 3D experience
 │   │   │   └── [world]/page.tsx     # Seireitei 3D or Future World Previews (404 on invalid)
@@ -101,14 +104,14 @@ g:\Projects\Bleach 3D\
 │   │   ├── archive/                 # ArchiveShell & filterable catalogs
 │   │   ├── hud/                     # ExploreHud & AmbientAudioEngine
 │   │   ├── overlays/                # InteractionPanel, WorldMapModal, SettingsModal
-│   │   ├── shell/                   # LandingIntro, ExploreExperience, FutureWorldPreview
+│   │   ├── shell/                   # LandingIntro, landing/* (TiltCard, ChapterRail, Acts), ExploreExperience, FutureWorldPreview
 │   │   └── ui/                      # BleachMark, StatusBadge
 │   ├── data/                        # Zod-validated layout, worlds, characters, factions, locations, zanpakuto, lore, interactions
 │   ├── hooks/                       # Store hydration & touch-device detection
 │   ├── lib/                         # Route helpers & procedural Web Audio engine
 │   ├── stores/                      # world-store, interaction-store, ui-store
 │   ├── types/                       # Shared TS interfaces & Zod schemas
-│   └── world/                       # R3F WorldCanvas, CameraManager, GroundTargeting, Seireitei scene & effects
+│   └── world/                       # R3F Landing3DCanvas (4-act scroll scene), WorldCanvas, CameraManager, GroundTargeting, Seireitei scene & effects
 ├── package.json
 ├── tsconfig.json
 ├── next.config.ts
@@ -158,6 +161,7 @@ npm run start
 
 ### Completed (Milestone 1)
 - [x] Next.js 16 + React 19 + R3F v9 + Drei v10 + Tailwind v4 + Zod v4 + Zustand v5 foundation
+- [x] 4-act scroll-driven 3D landing experience (`/`) with levitating Zanpakuto, Seireimon flythrough, Sanctuary of Blades, Senkaimon & Full Moon panorama, mouse parallax, 3D tilt cards, chapter rail, and live realm-hover lighting
 - [x] Stylized procedural moonlit Seireitei 3D courtyard with 1:1 obstacle collision & camera pull-in
 - [x] Mouse-only & touch-only navigation (ground click/tap, drag orbit, scroll/pinch/`+`/`−` zoom)
 - [x] 6 interactive Seireitei landmarks with state-preserving inspection drawer & persistent local discoveries
