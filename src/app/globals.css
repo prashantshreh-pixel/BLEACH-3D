@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  /* Core BLEACH: Requiem of Souls Palette */
+  --color-void: #070707;
+  --color-obsidian: #111111;
+  --color-surface: #1A1A1A;
+  --color-crimson: #B51224;
+  --color-blood: #720D1A;
+  --color-white: #F5F5F5;
+  --color-ash: #A0A0A0;
+  --color-border: #303030;
+
+  /* Semantic Aliases */
+  --bg-primary: var(--color-void);
+  --bg-elevated: var(--color-obsidian);
+  --bg-surface: var(--color-surface);
+  --text-primary: var(--color-white);
+  --text-muted: var(--color-ash);
+  --accent-primary: var(--color-crimson);
+  --accent-deep: var(--color-blood);
+  --border-subtle: var(--color-border);
+
+  /* Atmosphere Dynamic Defaults (overridden by character/realm contexts) */
+  --atmosphere-primary: #B51224;
+  --atmosphere-secondary: #F5F5F5;
+
+  /* Motion Scale */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 520ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-void: #070707;
+  --color-obsidian: #111111;
+  --color-surface: #1A1A1A;
+  --color-crimson: #B51224;
+  --color-blood: #720D1A;
+  --color-white: #F5F5F5;
+  --color-ash: #A0A0A0;
+  --color-border: #303030;
+
+  --font-display: var(--font-display), "Bebas Neue", Impact, sans-serif;
+  --font-heading: var(--font-heading), "Oswald", sans-serif;
+  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
+  --font-jp: var(--font-jp), "Noto Sans JP", sans-serif;
+  --font-mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-void);
+    color: var(--color-white);
+    font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-crimson);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-crimson);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom Editorial Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) var(--color-void);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-crimson);
+}
+
+/* Editorial Utility Classes */
+.font-display {
+  font-family: var(--font-display), "Bebas Neue", sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.font-heading {
+  font-family: var(--font-heading), "Oswald", sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.font-jp {
+  font-family: var(--font-jp), "Noto Sans JP", sans-serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vertical-jp {
+  font-family: var(--font-jp), "Noto Sans JP", sans-serif;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.2em;
+}
+
+.editorial-panel {
+  background-color: rgba(17, 17, 17, 0.88);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+}
+
+.editorial-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.editorial-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-border) 20%,
+    var(--color-crimson) 50%,
+    var(--color-border) 80%,
+    transparent 100%
+  );
+}
+
+.crimson-edge-glow {
+  box-shadow: 0 0 0 1px rgba(181, 18, 36, 0.45), 0 0 24px rgba(181, 18, 36, 0.18);
+}
+
+.noise-veil {
+  background-image: radial-gradient(rgba(245, 245, 245, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Reduced Motion Support (OS preference + explicit UI toggle) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] {
+  --duration-fast: 0ms;
+  --duration-base: 0ms;
+  --duration-slow: 0ms;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
