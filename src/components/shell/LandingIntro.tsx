@@ -489,7 +489,7 @@ export function LandingIntro() {
                   </Link>
                 </div>
 
-                <p className="bleach-serif mt-4 text-[11px] font-semibold tracking-[0.1em] text-white/75">
+                <p className="bleach-serif mt-4 text-[11px] font-semibold tracking-[0.04em] text-white/75 sm:text-xs">
                   {SEIREITEI_LANDMARKS.length} Interactive 3D Landmarks ・ Mouse
                   &amp; Touch Controls ・ No Keyboard Required
                 </p>

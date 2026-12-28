@@ -156,7 +156,7 @@ const RELIEF_FRAG = /* glsl */ `
 
     // Compute camera-driven tangent-space view offset + boosted pointer/scroll orbital offset
     vec3 viewDir = normalize(vViewPos);
-    vec2 viewRay = clamp(viewDir.xy / max(viewDir.z, 0.45), vec2(-0.85), vec2(0.85));
+    vec2 viewRay = clamp(viewDir.xy / max(viewDir.z, 0.45), vec2(-0.32), vec2(0.32));
     vec2 parallaxDir = (viewRay * 0.42 + uParallaxOffset) * uPomStrength;
 
     // Multi-step Parallax Occlusion Mapping (POM) centered around silhouette mid-depth (~0.52)
@@ -255,6 +255,9 @@ const RELIEF_FRAG = /* glsl */ `
       * smoothstep(0.0, 0.025, vUv.y) * smoothstep(1.0, 0.975, vUv.y);
     float featureBoost = clamp(lightningHalo * 1.25 + inkSilhouette * 0.82, 0.0, 1.0);
     float finalEdgeAlpha = mix(bgAlpha, tightPerimeter, featureBoost * 0.78);
+    float hardGuard = smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.86, vUv.x)
+      * smoothstep(0.0, 0.08, vUv.y) * smoothstep(1.0, 0.92, vUv.y);
+    finalEdgeAlpha *= hardGuard;
 
     // Subtle crimson mist blend at outer background rim so transition into #120205 void is invisible
     vec3 voidMist = vec3(0.038, 0.002, 0.007);
@@ -292,7 +295,7 @@ const OCCLUDER_FRAG = /* glsl */ `
   void main() {
     if (uVisibility < 0.25 || uImageReady < 0.5) discard;
     vec3 viewDir = normalize(vViewPos);
-    vec2 viewRay = clamp(viewDir.xy / max(viewDir.z, 0.45), vec2(-0.85), vec2(0.85));
+    vec2 viewRay = clamp(viewDir.xy / max(viewDir.z, 0.45), vec2(-0.32), vec2(0.32));
     vec2 parallaxDir = (viewRay * 0.42 + uParallaxOffset) * uPomStrength;
     float d = sampleDepthOcc(vUv);
     vec2 shiftedUv = clamp(vUv + parallaxDir * (d - 0.54), vec2(0.002), vec2(0.998));
@@ -513,8 +516,8 @@ export function CrimsonSilhouetteStage({
       uTime: { value: 0 },
       uImageReady: { value: 0 },
       uVisibility: { value: 1 },
-      uReliefScale: { value: 0.72 },
-      uPomStrength: { value: 0.088 },
+      uReliefScale: { value: 0.09 },
+      uPomStrength: { value: 0.032 },
       uPomSteps: { value: 16 },
       uSurgeBoost: { value: 0 },
       uReducedMotion: { value: 0 },
@@ -535,8 +538,8 @@ export function CrimsonSilhouetteStage({
       uTime: { value: 0 },
       uImageReady: { value: 0 },
       uVisibility: { value: 0 },
-      uReliefScale: { value: 0.35 },
-      uPomStrength: { value: 0.055 },
+      uReliefScale: { value: 0.05 },
+      uPomStrength: { value: 0.022 },
       uPomSteps: { value: 8 },
       uSurgeBoost: { value: 0.25 },
       uReducedMotion: { value: 0 },
@@ -565,8 +568,8 @@ export function CrimsonSilhouetteStage({
       uTime: { value: 0 },
       uImageReady: { value: 0 },
       uVisibility: { value: 1 },
-      uReliefScale: { value: 0.72 },
-      uPomStrength: { value: 0.088 },
+      uReliefScale: { value: 0.09 },
+      uPomStrength: { value: 0.032 },
       uReducedMotion: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
       uParallaxOffset: { value: new THREE.Vector2(0, 0) },
