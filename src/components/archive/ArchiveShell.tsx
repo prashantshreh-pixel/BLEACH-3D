@@ -30,13 +30,13 @@ export function ArchiveShell({ children }: ArchiveShellProps) {
 
   return (
     <div className="relative flex min-h-dvh flex-col bg-void text-white">
-      {/* Subtle Moonlit Ambient Accent */}
+      {/* Subtle Crimson-to-Void Ambient Accent */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            'radial-gradient(ellipse 60% 40% at 85% 0%, rgba(181, 18, 36, 0.08) 0%, rgba(7, 7, 7, 0) 70%)',
+            'radial-gradient(ellipse 60% 40% at 85% 0%, rgba(181, 18, 36, 0.12) 0%, rgba(7, 7, 7, 0) 70%)',
         }}
       />
 
@@ -48,11 +48,15 @@ export function ArchiveShell({ children }: ArchiveShellProps) {
             className="inline-flex min-h-[40px] items-center gap-2.5 text-white transition-colors hover:text-crimson"
           >
             <BleachMark className="h-5 w-5 shrink-0" />
-            <span className="font-display text-2xl leading-none tracking-[0.12em]">
+            <span className="bleach-title text-xl leading-none tracking-[0.04em]">
               BLEACH
             </span>
-            <span className="border-l border-border pl-2.5 font-mono-label text-[10px] text-crimson">
-              ARCHIVE
+            <span className="inline-flex items-baseline gap-1.5 border-l border-border pl-2.5">
+              <span className="font-jp text-xs text-crimson">記録</span>
+              <span className="text-white/35">・</span>
+              <span className="font-mono-label text-[10px] text-crimson">
+                ARCHIVE
+              </span>
             </span>
           </Link>
 
@@ -76,7 +80,7 @@ export function ArchiveShell({ children }: ArchiveShellProps) {
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span className="hidden font-jp text-[10px] text-ash/80 lg:inline">
+                  <span className="hidden font-jp text-xs text-white/60 lg:inline">
                     {item.jp}
                   </span>
                   {isActive && (
@@ -112,7 +116,7 @@ export function ArchiveShell({ children }: ArchiveShellProps) {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-ash sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="leading-relaxed">
             <strong className="font-mono-label text-[10px] text-white">
-              BLEACH: REQUIEM OF SOULS // ARCHIVE MODE
+              BLEACH: REQUIEM OF SOULS ・ ARCHIVE MODE
             </strong>{' '}
             — Full lore experience requiring zero WebGL. Unofficial fan tribute;
             BLEACH is © Tite Kubo / Shueisha, TV Tokyo, dentsu, Pierrot.

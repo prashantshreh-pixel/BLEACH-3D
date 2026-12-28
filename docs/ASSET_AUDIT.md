@@ -123,3 +123,11 @@ public/
 - **Asset Sourcing Rules:**
   - Do **not** rip, extract, or redistribute proprietary models, textures, voice lines, music, manga scans, or anime stills from commercial games, broadcasts, or publications.
   - All 3D geometry, shaders, UI iconography, procedural ambience, and written lore summaries must be **100% original creations** or properly licensed CC0/MIT assets with attribution logged in this document.
+
+---
+
+## 6. User-Provided Media & Landing Backdrop Provenance
+
+| Asset Path | Dimensions & Format | Provenance & Usage |
+| --- | :---: | --- |
+| `public/images/landing-crimson-silhouette.jpg` | `1040 × 1850` (9:16 JPEG) | User-provided crimson-and-black BLEACH-style silhouette backdrop artwork. Rendered on the `/` landing page inside `src/world/landing/CrimsonSilhouetteStage.tsx` via procedural 3-layer depth relief, multi-step Parallax Occlusion Mapping (POM), animated Reiatsu lightning surges, and foreground/background 3D volumetric jagged lightning ribbons. |

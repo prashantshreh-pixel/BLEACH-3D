@@ -126,11 +126,16 @@ export function ExploreHud({ worldId }: ExploreHudProps) {
             onClick={stopCanvasPropagation}
             onTouchStart={stopCanvasPropagation}
           >
-            <p className="font-mono-label text-[10px] text-crimson">
-              SOUL SOCIETY // APPROACH
+            <p className="flex items-baseline gap-2 text-crimson">
+              <span className="font-jp text-xs">尸魂界</span>
+              <span className="text-white/35">・</span>
+              <span className="font-mono-label text-[10px]">
+                SEIREITEI APPROACH
+              </span>
             </p>
-            <p className="mt-0.5 font-heading text-base tracking-[0.18em] text-white sm:text-lg">
-              SEIREITEI — <span className="font-jp font-normal">瀞霊廷</span>
+            <p className="mt-0.5 font-heading text-base font-bold tracking-[0.16em] text-white sm:text-lg">
+              SEIREITEI —{' '}
+              <span className="bleach-brush font-normal">瀞霊廷</span>
             </p>
           </div>
 
@@ -179,17 +184,17 @@ export function ExploreHud({ worldId }: ExploreHudProps) {
             className="flex min-h-[36px] items-center gap-2 border-r border-border pr-3 text-white transition-colors hover:text-crimson"
           >
             <BleachMark className="h-5 w-5 shrink-0" />
-            <span className="font-display text-xl leading-none tracking-[0.12em]">
+            <span className="bleach-title text-lg leading-none tracking-[0.04em]">
               BLEACH
             </span>
           </Link>
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-heading text-xs font-medium tracking-[0.16em] text-white sm:text-sm">
+              <span className="font-heading text-xs font-bold tracking-[0.14em] text-white sm:text-sm">
                 {world?.id === 'seireitei' ? 'SEIREITEI' : world?.name ?? 'SEIREITEI'}
               </span>
-              <span className="font-jp text-xs text-ash">
+              <span className="bleach-brush text-xs text-white/80">
                 {world?.jpName ?? '瀞霊廷'}
               </span>
               {cameraMode === 'inspection' && (
@@ -296,16 +301,19 @@ export function ExploreHud({ worldId }: ExploreHudProps) {
               className="editorial-panel border-t-2 px-4 py-2.5 text-center shadow-2xl"
               style={{ borderTopColor: hoveredInteraction.accentColor }}
             >
-              <div className="flex items-center justify-center gap-2 font-mono-label text-[10px]">
-                <span style={{ color: hoveredInteraction.accentColor }}>
+              <div className="flex items-baseline justify-center gap-2">
+                <span
+                  className="font-mono-label text-[10px]"
+                  style={{ color: hoveredInteraction.accentColor }}
+                >
                   {INTERACTION_TYPE_META[hoveredInteraction.type].label}
                 </span>
-                <span className="text-border">{'//'}</span>
-                <span className="font-jp text-ash">
+                <span className="text-white/35">・</span>
+                <span className="font-jp text-xs text-white/80">
                   {hoveredInteraction.jpTitle}
                 </span>
               </div>
-              <p className="mt-1 font-heading text-sm tracking-[0.12em] text-white">
+              <p className="mt-1 font-heading text-sm font-bold tracking-[0.12em] text-white">
                 {hoveredInteraction.title}
               </p>
               <p className="mt-0.5 font-mono-label text-[10px] text-ash">

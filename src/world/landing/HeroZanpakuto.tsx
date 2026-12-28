@@ -44,8 +44,9 @@ const SLASH_RIBBON_FRAG = /* glsl */ `
 `;
 
 /**
- * Act I Hero Setpiece: Levitating Procedural 3D Zanpakuto Katana at [3.4, 2.5, 9.2],
- * ringed by two angled glowing Reiatsu rings and a flowing crimson spirit-arc ribbon.
+ * Act III Sanctuary Centerpiece: Levitating Procedural 3D Zanpakuto Katana at [0, 3.05, -14.0],
+ * hovering above the reflective obsidian mirror dais ringed by glowing Reiatsu rings and
+ * a flowing crimson spirit-arc ribbon (completely clear of the Act I Crimson Silhouette Stage).
  */
 export function HeroZanpakuto({
   scrollProgressRef,
@@ -166,14 +167,14 @@ export function HeroZanpakuto({
       spinPhaseRef.current += delta * (0.48 + smoothVelRef.current * 1.45);
     }
 
-    const scrollLift = Math.min(1, smoothScrollRef.current * 2.8);
+    const scrollLift = Math.min(1, Math.max(0, (smoothScrollRef.current - 0.45) * 2.2));
 
     if (rootRef.current) {
-      const hoverY = reducedMotion ? 0 : Math.sin(t * 1.65) * 0.14;
+      const hoverY = reducedMotion ? 0 : Math.sin(t * 1.65) * 0.16;
       rootRef.current.position.set(
-        3.4,
-        2.5 + hoverY + scrollLift * 0.42,
-        9.2
+        0.0,
+        3.05 + hoverY + scrollLift * 0.45,
+        -14.0
       );
     }
 
@@ -234,7 +235,7 @@ export function HeroZanpakuto({
   });
 
   return (
-    <group ref={rootRef} name="landing-hero-zanpakuto" position={[3.4, 2.5, 9.2]}>
+    <group ref={rootRef} name="landing-hero-zanpakuto" position={[0.0, 3.05, -14.0]} scale={1.18}>
       {/* Hero Procedural 3D Katana */}
       <group ref={katanaPivotRef} rotation={[0.16, -0.35, 0]}>
         <group rotation={[0, 0, -0.34]}>

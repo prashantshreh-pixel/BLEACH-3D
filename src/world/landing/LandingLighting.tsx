@@ -5,6 +5,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { QualityPreset } from '@/types';
 import {
+  ACT1_CRIMSON_ATMOSPHERE,
   attachSceneAtmosphere,
   clamp01,
   dampFactor,
@@ -21,8 +22,11 @@ export interface LandingLightingProps {
 
 /**
  * Dynamic atmospheric lighting, real THREE.Scene background, and distance fog
- * for the 4-Act landing journey. Smoothly lerps scene background, fog tint,
- * rim lights, and realm accent lights every frame with zero React re-renders.
+ * for the 4-Act landing journey:
+ * - Act I opens in rich blood-crimson & obsidian atmosphere (#120205 bg / #180307 fog)
+ *   so the user's crimson silhouette artwork blends seamlessly edge-to-edge.
+ * - Acts II–IV deepen smoothly into #08040A obsidian-crimson Seireitei twilight while
+ *   honoring live 5-realm `hoveredRealmRef` palette transitions.
  */
 export function LandingLighting({
   scrollProgressRef,
@@ -38,20 +42,25 @@ export function LandingLighting({
   const portalAccentRef = useRef<THREE.PointLight>(null);
 
   const atmosphereRef = useRef({
-    bg: new THREE.Color('#07070B'),
-    fog: new THREE.Fog('#08090F', 15, 76),
-    rim: new THREE.Color('#C8D8F0'),
-    primary: new THREE.Color('#B51224'),
-    secondary: new THREE.Color('#9FB7D9'),
-    targetBg: new THREE.Color('#07070B'),
-    targetFog: new THREE.Color('#08090F'),
-    targetRim: new THREE.Color('#C8D8F0'),
-    targetPrimary: new THREE.Color('#B51224'),
-    targetSecondary: new THREE.Color('#9FB7D9'),
+    bg: new THREE.Color(ACT1_CRIMSON_ATMOSPHERE.background),
+    fog: new THREE.Fog(ACT1_CRIMSON_ATMOSPHERE.fog, 11, 29),
+    rim: new THREE.Color('#E2627A'),
+    primary: new THREE.Color('#CC142C'),
+    secondary: new THREE.Color('#F59CA9'),
+    act1Bg: new THREE.Color(ACT1_CRIMSON_ATMOSPHERE.background),
+    act1Fog: new THREE.Color(ACT1_CRIMSON_ATMOSPHERE.fog),
+    deepBg: new THREE.Color('#08040A'),
+    deepFog: new THREE.Color('#0C040A'),
+    targetBg: new THREE.Color(ACT1_CRIMSON_ATMOSPHERE.background),
+    targetFog: new THREE.Color(ACT1_CRIMSON_ATMOSPHERE.fog),
+    targetRim: new THREE.Color('#E2627A'),
+    targetPrimary: new THREE.Color('#CC142C'),
+    targetSecondary: new THREE.Color('#F59CA9'),
+    smoothDeepen: 0,
     smoothReveal: 0,
   });
 
-  // Bind background and fog directly onto THREE.Scene (not a child THREE.Group)
+  // Bind background and fog directly onto THREE.Scene
   useEffect(() => {
     const { bg, fog } = atmosphereRef.current;
     return attachSceneAtmosphere(scene, bg, fog);
@@ -59,11 +68,29 @@ export function LandingLighting({
 
   useFrame((_, delta) => {
     const atmo = atmosphereRef.current;
-    const palette = resolveRealmPalette(hoveredRealmRef.current);
+    const hovered = hoveredRealmRef.current;
+    const isCustomRealm = Boolean(hovered && hovered !== 'seireitei');
+    const palette = resolveRealmPalette(hovered);
     const alpha = dampFactor(4.8, delta);
 
-    atmo.targetBg.set(palette.background);
-    atmo.targetFog.set(palette.fog);
+    const progress = clamp01(scrollProgressRef.current ?? 0);
+    // Smoothly transition from Act I blood-crimson into Act II–IV obsidian-crimson twilight
+    const deepenTarget = smoothstep(0.18, 0.54, progress);
+    const portalRevealTarget = smoothstep(0.72, 0.88, progress);
+
+    atmo.smoothDeepen += (deepenTarget - atmo.smoothDeepen) * dampFactor(5.0, delta);
+    atmo.smoothReveal += (portalRevealTarget - atmo.smoothReveal) * dampFactor(5.5, delta);
+
+    if (isCustomRealm) {
+      atmo.targetBg.set(palette.background);
+      atmo.targetFog.set(palette.fog);
+    } else {
+      atmo.deepBg.set(palette.background);
+      atmo.deepFog.set(palette.fog);
+      atmo.targetBg.copy(atmo.act1Bg).lerp(atmo.deepBg, atmo.smoothDeepen);
+      atmo.targetFog.copy(atmo.act1Fog).lerp(atmo.deepFog, atmo.smoothDeepen);
+    }
+
     atmo.targetRim.set(palette.rim);
     atmo.targetPrimary.set(palette.primary);
     atmo.targetSecondary.set(palette.secondary);
@@ -74,12 +101,10 @@ export function LandingLighting({
     atmo.primary.lerp(atmo.targetPrimary, alpha);
     atmo.secondary.lerp(atmo.targetSecondary, alpha);
 
-    // Slightly extend fog far plane in Act IV so distant silhouette skyline reads cleanly
-    const progress = clamp01(scrollProgressRef.current ?? 0);
-    const portalRevealTarget = smoothstep(0.72, 0.88, progress);
-    atmo.smoothReveal += (portalRevealTarget - atmo.smoothReveal) * dampFactor(5.5, delta);
-    atmo.fog.near = 15 + atmo.smoothReveal * 9;
-    atmo.fog.far = 74 + atmo.smoothReveal * 28;
+    // Act I keeps foreground silhouette razor-clear while softly veiling distant Seireimon in crimson mist;
+    // Act II–IV smoothly open the horizon so Seireimon, Sanctuary, and Seireitei skyline read cleanly.
+    atmo.fog.near = 10.5 + atmo.smoothDeepen * 4.5 + atmo.smoothReveal * 7.5;
+    atmo.fog.far = 29 + atmo.smoothDeepen * 36 + atmo.smoothReveal * 36;
 
     if (rimLightRef.current) {
       rimLightRef.current.color.copy(atmo.rim);
@@ -95,77 +120,68 @@ export function LandingLighting({
 
     if (portalAccentRef.current) {
       portalAccentRef.current.color.copy(atmo.primary);
-      portalAccentRef.current.intensity = 42 * atmo.smoothReveal;
+      portalAccentRef.current.intensity = 44 * atmo.smoothReveal;
     }
   });
 
   return (
     <group name="landing-lighting">
-      {/* Cool moonlit sky bounce + deep obsidian void floor fill */}
-      <hemisphereLight args={['#8CA8D8', '#121018', 0.62]} />
+      {/* Crimson-veiled twilight sky bounce + deep obsidian floor fill */}
+      <hemisphereLight args={['#B85B70', '#16060C', 0.56]} />
 
-      {/* Restrained base ambient so dark timber and masonry retain sculptural readability */}
-      <ambientLight color="#6D7EA4" intensity={0.22} />
+      {/* Restrained crimson-tinted ambient so obsidian shards & masonry keep sculptural depth */}
+      <ambientLight color="#6E3040" intensity={0.26} />
 
-      {/* Primary Moonlit Directional Key Light from high Northern sky */}
+      {/* Primary Dramatic Key Light from high Northern Crimson-Moon sky */}
       <directionalLight
         position={[18, 40, -56]}
-        intensity={1.75}
-        color="#D6E4FF"
+        intensity={1.55}
+        color="#F0C8D4"
       />
 
       {/* Dynamic Rim Fill Light (smoothly shifts hue when hovering realms) */}
       <directionalLight
         ref={rimLightRef}
-        position={[-16, 18, 28]}
-        intensity={0.72}
-        color="#C8D8F0"
+        position={[-14, 16, 26]}
+        intensity={0.92}
+        color="#E2627A"
       />
 
-      {/* Act I Hero Zanpakuto Crimson-Realm Accent Light */}
+      {/* Act I Crimson Reiatsu Stage Light catching 3D black ink shards & silhouette parallax space */}
       <pointLight
         ref={heroAccentRef}
-        position={[4.2, 3.0, 10.6]}
-        color="#B51224"
-        intensity={15}
-        distance={16}
-        decay={2}
-      />
-
-      {/* Act I Cold Steel Glint on the Hero Katana Blade */}
-      <pointLight
-        position={[2.0, 4.1, 11.4]}
-        color="#E4EEFF"
-        intensity={11}
-        distance={14}
-        decay={2}
-      />
-
-      {/* Act II Seireimon Archway Warm Golden-Amber Lantern Radiance */}
-      <pointLight
-        position={[0, 4.2, 4.6]}
-        color="#F2BC74"
-        intensity={18}
+        position={[2.6, 3.8, 12.6]}
+        color="#CC142C"
+        intensity={20}
         distance={18}
+        decay={2}
+      />
+
+      {/* Act II Seireimon Archway Warm Amber & Crimson Lantern Radiance */}
+      <pointLight
+        position={[0, 4.2, 2.2]}
+        color="#F2AC64"
+        intensity={19}
+        distance={19}
         decay={2}
       />
 
       {quality.enableExtraPointLights ? (
         <>
-          {/* Act III Sanctuary Moonlit Rim Pool */}
+          {/* Act III Sanctuary Crimson-Moonlit Rim Pool */}
           <pointLight
             ref={sanctuaryAccentRef}
-            position={[0, 5.2, -13.5]}
-            color="#9FB7D9"
-            intensity={22}
-            distance={24}
+            position={[0, 5.4, -14.0]}
+            color="#F59CA9"
+            intensity={24}
+            distance={26}
             decay={2}
           />
           {/* Act IV Senkaimon Dimensional Portal Glow (fades in smoothly with Act IV) */}
           <pointLight
             ref={portalAccentRef}
             position={[-1.6, 13.5, -40.5]}
-            color="#B51224"
+            color="#CC142C"
             intensity={0}
             distance={36}
             decay={2}

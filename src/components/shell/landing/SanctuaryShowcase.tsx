@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Compass, ScrollText, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, ScrollText, Shield, Swords } from 'lucide-react';
 import {
   getCharacterById,
   getLoreById,
@@ -44,18 +44,20 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
       aria-labelledby="act-sanctuary-heading"
       className="relative flex min-h-[95vh] scroll-mt-16 flex-col justify-end py-16 sm:py-20"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-8 md:pr-36 lg:pr-44">
-        {/* Compact Editorial Header — keeps top/center open for 3D Moon & Pillars */}
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-8 xl:pr-44">
+        {/* Compact Editorial Header — keeps top/center open for 3D backdrop */}
         <div className="mb-8 max-w-xl">
-          <div className="inline-flex items-center gap-2 border border-white/20 bg-void/70 px-3 py-1 font-mono-label text-[10px] text-white/90 backdrop-blur-md">
-            <span className="text-crimson">ACT 03</span>
-            <span className="text-border">{'//'}</span>
-            <span className="font-jp tracking-[0.18em] text-ash">斬魄刀・隊律</span>
+          <div className="inline-flex items-baseline gap-2 border border-white/20 bg-void/75 px-3 py-1 backdrop-blur-md">
+            <span className="font-jp text-sm text-crimson">第参幕</span>
+            <span className="text-white/35">・</span>
+            <span className="font-jp text-xs tracking-[0.18em] text-white/85">
+              斬魄刀・隊律
+            </span>
           </div>
 
           <h2
             id="act-sanctuary-heading"
-            className="mt-4 font-display text-4xl leading-[0.95] tracking-[0.08em] text-white drop-shadow-[0_4px_24px_rgba(7,7,7,0.9)] sm:text-6xl"
+            className="bleach-title mt-4 text-3xl leading-[1.05] text-white sm:text-[2.65rem]"
           >
             BLADES, CAPTAINS &amp; CHRONICLES
           </h2>
@@ -68,7 +70,7 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
         </div>
 
         {/* 3 Interactive 3D-Tilt Editorial Showcase Cards */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Card 1: Byakuya Kuchiki */}
           <TiltCard
             accentColor={byakuyaAccent}
@@ -88,16 +90,16 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
                   <Shield className="h-3 w-3" aria-hidden="true" />
                   CAPTAIN ENCOUNTER
                 </span>
-                <span className="font-jp text-xs text-ash">
+                <span className="bleach-brush text-sm text-white/80">
                   {byakuya?.jpName ?? '朽木 白哉'}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-heading text-xl tracking-[0.1em] text-white uppercase">
+              <h3 className="mt-3 font-heading text-xl font-bold tracking-[0.06em] text-white uppercase xl:text-2xl">
                 {byakuya?.name ?? 'Byakuya Kuchiki'}
               </h3>
-              <p className="mt-0.5 font-mono text-[11px] text-white/65">
-                {byakuya?.division ?? '6th Division'} ·{' '}
+              <p className="mt-0.5 bleach-serif text-[11px] font-semibold tracking-[0.08em] text-white/65">
+                {byakuya?.division ?? '6th Division'} ・{' '}
                 {byakuya?.title ?? 'Captain of the Sixth Division'}
               </p>
 
@@ -106,7 +108,7 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
               </p>
 
               {byakuya?.reiatsuSignature && (
-                <div className="mt-3.5 border-l border-[#F4C2C2]/55 pl-2.5 font-mono text-[10px] text-ash">
+                <div className="mt-3.5 border-l border-[#F4C2C2]/55 pl-2.5 bleach-serif text-[11px] tracking-[0.04em] text-ash">
                   {byakuya.reiatsuSignature}
                 </div>
               )}
@@ -148,19 +150,19 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono-label text-[10px] text-crimson">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  <Swords className="h-3 w-3" aria-hidden="true" />
                   ZANPAKUTO SHRINE
                 </span>
-                <span className="font-jp text-xs text-ash">
+                <span className="bleach-brush text-sm text-white/80">
                   {senbonzakura?.jpName ?? '千本桜'}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-heading text-xl tracking-[0.1em] text-white uppercase">
+              <h3 className="mt-3 font-heading text-xl font-bold tracking-[0.06em] text-white uppercase xl:text-2xl">
                 {senbonzakura?.name ?? 'Senbonzakura'}
               </h3>
-              <p className="mt-0.5 font-mono text-[11px] text-white/65">
-                {senbonzakura?.classification ?? 'Scatter-Type'} ·{' '}
+              <p className="mt-0.5 bleach-serif text-[11px] font-semibold tracking-[0.08em] text-white/65">
+                {senbonzakura?.classification ?? 'Scatter-Type'} ・{' '}
                 {senbonzakura?.bankaiName ?? 'Senbonzakura Kageyoshi'}
               </p>
 
@@ -170,10 +172,10 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
 
               {senbonzakura && (
                 <div className="mt-3.5 border-l border-crimson/70 pl-2.5">
-                  <p className="font-jp text-[11px] text-[#F4C2C2]">
+                  <p className="bleach-brush text-xs text-[#F4C2C2]">
                     {senbonzakura.jpReleaseCommand}
                   </p>
-                  <p className="font-mono text-[10px] text-ash">
+                  <p className="bleach-serif mt-0.5 text-[11px] tracking-[0.05em] text-ash">
                     “{senbonzakura.releaseCommand}”
                   </p>
                 </div>
@@ -216,15 +218,15 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
                   <ScrollText className="h-3 w-3 text-crimson" aria-hidden="true" />
                   SEIREITEI LORE
                 </span>
-                <span className="font-mono text-[10px] text-ash">
+                <span className="font-mono-label text-[10px] text-ash">
                   {architectureLore?.archiveCode ?? 'ARC-SS-001'}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-heading text-xl tracking-[0.1em] text-white uppercase">
+              <h3 className="mt-3 font-heading text-xl font-bold tracking-[0.06em] text-white uppercase xl:text-2xl">
                 Chronicle of the Court Guard
               </h3>
-              <p className="mt-0.5 font-jp text-[11px] text-ash">
+              <p className="mt-0.5 font-jp text-xs text-white/75">
                 {architectureLore?.jpTitle ?? '瀞霊廷建築と殺気石の城壁'}
               </p>
 
@@ -237,7 +239,7 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
                   {architectureLore.keyTerms.map((item) => (
                     <span
                       key={item.term}
-                      className="border border-border/90 bg-void/75 px-2 py-0.5 font-mono text-[10px] text-ash"
+                      className="border border-border/90 bg-void/75 px-2 py-0.5 bleach-serif text-[10px] font-semibold tracking-[0.08em] text-ash"
                     >
                       {item.term}
                     </span>

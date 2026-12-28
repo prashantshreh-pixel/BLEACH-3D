@@ -31,6 +31,14 @@
   --duration-slow: 520ms;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Authentic BLEACH / Tite Kubo Editorial Typography Tokens */
+  --font-display: var(--font-dela-gothic), "Dela Gothic One", sans-serif;
+  --font-heading: var(--font-shippori-mincho), "Shippori Mincho", "Yu Mincho", Georgia, serif;
+  --font-serif: var(--font-shippori-mincho), "Shippori Mincho", "Yu Mincho", Georgia, serif;
+  --font-sans: var(--font-zen-kaku), "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-jp: var(--font-yuji-boku), "Yuji Boku", "Shippori Mincho", serif;
+  --font-mono: var(--font-shippori-mincho), "Shippori Mincho", Georgia, serif;
+
   color-scheme: dark;
 }
 
@@ -44,11 +52,12 @@
   --color-ash: #A0A0A0;
   --color-border: #303030;
 
-  --font-display: var(--font-display), "Bebas Neue", Impact, sans-serif;
-  --font-heading: var(--font-heading), "Oswald", sans-serif;
-  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
-  --font-jp: var(--font-jp), "Noto Sans JP", sans-serif;
-  --font-mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: var(--font-dela-gothic), "Dela Gothic One", sans-serif;
+  --font-heading: var(--font-shippori-mincho), "Shippori Mincho", "Yu Mincho", Georgia, serif;
+  --font-serif: var(--font-shippori-mincho), "Shippori Mincho", "Yu Mincho", Georgia, serif;
+  --font-sans: var(--font-zen-kaku), "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-jp: var(--font-yuji-boku), "Yuji Boku", "Shippori Mincho", serif;
+  --font-mono: var(--font-shippori-mincho), "Shippori Mincho", Georgia, serif;
 }
 
 @layer base {
@@ -56,7 +65,7 @@
   body {
     background-color: var(--color-void);
     color: var(--color-white);
-    font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -100,30 +109,66 @@
 
 /* Editorial Utility Classes */
 .font-display {
-  font-family: var(--font-display), "Bebas Neue", sans-serif;
-  letter-spacing: 0.06em;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
 }
 
 .font-heading {
-  font-family: var(--font-heading), "Oswald", sans-serif;
+  font-family: var(--font-heading);
   letter-spacing: 0.08em;
 }
 
 .font-jp {
-  font-family: var(--font-jp), "Noto Sans JP", sans-serif;
+  font-family: var(--font-jp);
 }
 
 .font-mono-label {
-  font-family: var(--font-mono), "IBM Plex Mono", monospace;
-  letter-spacing: 0.14em;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .vertical-jp {
-  font-family: var(--font-jp), "Noto Sans JP", sans-serif;
+  font-family: var(--font-jp);
   writing-mode: vertical-rl;
   text-orientation: upright;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
+}
+
+/* Authentic BLEACH / Tite Kubo Display & Calligraphy Treatments */
+.bleach-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-shadow:
+    0 2px 0 rgba(7, 7, 7, 0.96),
+    3px 3px 0 rgba(181, 18, 36, 0.48),
+    0 12px 38px rgba(7, 7, 7, 0.92);
+}
+
+.bleach-serif {
+  font-family: var(--font-serif);
+  font-feature-settings: "kern" 1, "liga" 1, "palt" 1;
+  letter-spacing: 0.14em;
+}
+
+.bleach-brush {
+  font-family: var(--font-jp);
+  letter-spacing: 0.18em;
+  text-shadow: 0 2px 16px rgba(7, 7, 7, 0.88);
+}
+
+.bleach-slash {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-crimson) 0%,
+    #E11D38 44%,
+    rgba(181, 18, 36, 0.08) 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
 }
 
 .editorial-panel {

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Compass, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass } from 'lucide-react';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { WORLDS } from '@/data';
 import { getExploreWorldHref } from '@/lib/routes';
@@ -50,30 +50,32 @@ export function RealmsShowcase({
       aria-labelledby="act-realms-heading"
       className="relative flex min-h-screen scroll-mt-16 flex-col justify-between pt-32 sm:pt-44"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-4 pb-7 sm:px-8 md:pr-36 lg:pr-44">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-4 pb-7 sm:px-8 xl:pr-44">
         {/* Heading + Live Senkaimon Attunement Feedback */}
         <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-2 border border-white/20 bg-void/75 px-3 py-1 font-mono-label text-[10px] text-white/90 backdrop-blur-md">
-              <span className="text-crimson">ACT 04</span>
-              <span className="text-border">{'//'}</span>
-              <span className="font-jp tracking-[0.18em] text-ash">諸界・穿界門</span>
+            <div className="inline-flex items-baseline gap-2 border border-white/20 bg-void/75 px-3 py-1 backdrop-blur-md">
+              <span className="font-jp text-sm text-crimson">第肆幕</span>
+              <span className="text-white/35">・</span>
+              <span className="font-jp text-xs tracking-[0.18em] text-white/85">
+                諸界・穿界門
+              </span>
             </div>
 
             <h2
               id="act-realms-heading"
-              className="mt-2.5 font-display text-4xl leading-[0.94] tracking-[0.08em] text-white drop-shadow-[0_4px_24px_rgba(7,7,7,0.95)] sm:text-5xl"
+              className="bleach-title mt-3 text-3xl leading-[1.05] text-white sm:text-[2.65rem]"
             >
               REALMS OF THE SOUL CYCLE
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-1.5 lg:shrink-0 lg:items-end">
-            <div className="inline-flex max-w-full items-center gap-2 border border-white/20 bg-void/82 px-3 py-1.5 font-mono text-[10px] text-white/95 backdrop-blur-md sm:text-[11px] lg:whitespace-nowrap">
-              <Sparkles
-                className="h-3.5 w-3.5 shrink-0 transition-colors"
-                style={{ color: activeAttunement?.primary ?? '#B51224' }}
+            <div className="inline-flex max-w-full items-center gap-2.5 border border-white/20 bg-void/82 px-3 py-1.5 bleach-serif text-[11px] font-semibold tracking-[0.1em] text-white/95 backdrop-blur-md lg:whitespace-nowrap">
+              <span
                 aria-hidden="true"
+                className="h-2 w-2 shrink-0 rotate-45 transition-colors"
+                style={{ backgroundColor: activeAttunement?.primary ?? '#B51224' }}
               />
               {activeRealm && activeAttunement ? (
                 <span className="truncate sm:whitespace-nowrap">
@@ -82,7 +84,7 @@ export function RealmsShowcase({
                     {activeRealm.name.split(' — ')[0].toUpperCase()}
                   </strong>{' '}
                   <span className="hidden text-white/75 xl:inline">
-                    · {activeAttunement.resonanceLabel}
+                    ・ {activeAttunement.resonanceLabel}
                   </span>
                 </span>
               ) : (
@@ -91,8 +93,8 @@ export function RealmsShowcase({
                 </span>
               )}
             </div>
-            <span className="inline-flex items-center border border-white/15 bg-void/80 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.08em] text-white/85 backdrop-blur-md whitespace-nowrap">
-              1 EXPLORABLE 3D · 2 PREVIEW · 2 LOCKED
+            <span className="inline-flex items-center border border-white/15 bg-void/80 px-2.5 py-0.5 font-mono-label text-[10px] text-white/85 backdrop-blur-md whitespace-nowrap">
+              1 EXPLORABLE 3D ・ 2 PREVIEW ・ 2 LOCKED
             </span>
           </div>
         </div>
@@ -149,13 +151,13 @@ export function RealmsShowcase({
 
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-jp text-xs text-ash">
+                      <span className="bleach-brush text-sm text-white/80">
                         {world.jpName}
                       </span>
                       <StatusBadge status={world.status} />
                     </div>
 
-                    <h3 className="mt-2 font-heading text-sm tracking-[0.1em] text-white uppercase sm:text-base">
+                    <h3 className="mt-2 font-heading text-sm font-bold tracking-[0.08em] text-white uppercase sm:text-base">
                       {world.name.split(' — ')[0]}
                     </h3>
 
@@ -164,7 +166,7 @@ export function RealmsShowcase({
                     </p>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2 font-mono text-[10px] text-ash transition-colors group-hover:text-white">
+                  <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-2 bleach-serif text-[10px] font-semibold tracking-[0.08em] text-ash transition-colors group-hover:text-white">
                     <span className="truncate pr-2">{world.realm}</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
@@ -182,10 +184,14 @@ export function RealmsShowcase({
         <div className="mt-5 border border-crimson/55 bg-obsidian/84 px-4 py-4 backdrop-blur-md sm:px-5 sm:py-4">
           <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="font-mono-label text-[10px] text-crimson">
-                SENKAIMON READY // MOUSE &amp; TOUCH 3D EXPERIENCE
+              <p className="flex flex-wrap items-baseline gap-2 text-crimson">
+                <span className="font-jp text-xs">穿界門開放</span>
+                <span className="text-white/35">・</span>
+                <span className="font-mono-label text-[10px]">
+                  MOUSE &amp; TOUCH 3D EXPERIENCE
+                </span>
               </p>
-              <h3 className="mt-0.5 font-heading text-xl tracking-[0.12em] text-white uppercase sm:text-2xl">
+              <h3 className="mt-1 font-heading text-xl font-bold tracking-[0.1em] text-white uppercase sm:text-2xl">
                 CROSS THE THRESHOLD INTO SEIREITEI
               </h3>
               <p className="mt-0.5 text-xs text-white/75">
@@ -198,7 +204,7 @@ export function RealmsShowcase({
               <Link
                 href="/explore/seireitei"
                 onClick={() => useUiStore.getState().setAppMode('explore')}
-                className="crimson-edge-glow group inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-crimson bg-crimson px-5 py-2.5 font-heading text-sm font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-blood"
+                className="crimson-edge-glow group inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-crimson bg-crimson px-5 py-2.5 font-heading text-sm font-bold tracking-[0.16em] text-white uppercase transition-colors hover:bg-blood"
               >
                 <Compass className="h-4 w-4" aria-hidden="true" />
                 <span>Enter Seireitei 3D</span>
@@ -211,7 +217,7 @@ export function RealmsShowcase({
               <Link
                 href="/characters"
                 onClick={() => useUiStore.getState().setAppMode('archive')}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-white/25 bg-void/80 px-5 py-2.5 font-heading text-sm tracking-[0.14em] text-white uppercase transition-colors hover:border-white/60 hover:bg-surface"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-white/25 bg-void/80 px-5 py-2.5 font-heading text-sm font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:border-white/60 hover:bg-surface"
               >
                 <BookOpen className="h-4 w-4 text-crimson" aria-hidden="true" />
                 <span>Browse Full Archive</span>

@@ -218,19 +218,23 @@ export function SenkaimonPanorama({
   const outerRingMatRef = useRef<THREE.MeshStandardMaterial>(null);
   const midRingMatRef = useRef<THREE.MeshStandardMaterial>(null);
   const innerRingMatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const moonGroupRef = useRef<THREE.Group>(null);
+  const moonDiskMatRef = useRef<THREE.MeshBasicMaterial>(null);
   const moonHaloMatRef = useRef<THREE.MeshBasicMaterial>(null);
   const moonOuterHaloMatRef = useRef<THREE.MeshBasicMaterial>(null);
+  const starsMatRef = useRef<THREE.PointsMaterial>(null);
 
   const stateRef = useRef({
-    primary: new THREE.Color('#B51224'),
-    secondary: new THREE.Color('#9FB7D9'),
-    core: new THREE.Color('#F9E6EA'),
-    halo: new THREE.Color('#9AB8E8'),
-    targetPrimary: new THREE.Color('#B51224'),
-    targetSecondary: new THREE.Color('#9FB7D9'),
-    targetCore: new THREE.Color('#F9E6EA'),
-    targetHalo: new THREE.Color('#9AB8E8'),
+    primary: new THREE.Color('#CC142C'),
+    secondary: new THREE.Color('#F59CA9'),
+    core: new THREE.Color('#FFE8EC'),
+    halo: new THREE.Color('#D4364E'),
+    targetPrimary: new THREE.Color('#CC142C'),
+    targetSecondary: new THREE.Color('#F59CA9'),
+    targetCore: new THREE.Color('#FFE8EC'),
+    targetHalo: new THREE.Color('#D4364E'),
     reveal: 0,
+    moonReveal: 0,
   });
 
   const moonTex = useMemo(() => createLandingMoonTexture(), []);
@@ -294,10 +298,24 @@ export function SenkaimonPanorama({
     st.core.lerp(st.targetCore, alpha);
     st.halo.lerp(st.targetHalo, alpha);
 
-    // Smoothly materialize the Dimensional Senkaimon Portal as camera enters Act IV
+    // Smoothly materialize the Dimensional Senkaimon Portal in Act IV,
+    // and unveil the Crimson-Haloed Full Moon & starfield once camera passes Act I
     const progress = clamp01(scrollProgressRef.current ?? 0);
     const targetReveal = smoothstep(0.74, 0.89, progress);
-    st.reveal += (targetReveal - st.reveal) * dampFactor(reducedMotion ? 14 : 6.0, delta);
+    const targetMoonReveal = smoothstep(0.32, 0.58, progress);
+    const revealAlpha = dampFactor(reducedMotion ? 14 : 6.0, delta);
+    st.reveal += (targetReveal - st.reveal) * revealAlpha;
+    st.moonReveal += (targetMoonReveal - st.moonReveal) * revealAlpha;
+
+    if (moonGroupRef.current) {
+      moonGroupRef.current.visible = st.moonReveal > 0.01;
+    }
+    if (moonDiskMatRef.current) {
+      moonDiskMatRef.current.opacity = st.moonReveal;
+    }
+    if (starsMatRef.current) {
+      starsMatRef.current.opacity = 0.58 * st.moonReveal;
+    }
 
     if (portalGroupRef.current) {
       const visible = st.reveal > 0.015;
@@ -337,9 +355,11 @@ export function SenkaimonPanorama({
     }
     if (moonHaloMatRef.current) {
       moonHaloMatRef.current.color.copy(st.halo);
+      moonHaloMatRef.current.opacity = 0.56 * st.moonReveal;
     }
     if (moonOuterHaloMatRef.current) {
-      moonOuterHaloMatRef.current.color.copy(st.primary).lerp(st.halo, 0.72);
+      moonOuterHaloMatRef.current.color.copy(st.primary).lerp(st.halo, 0.52);
+      moonOuterHaloMatRef.current.opacity = 0.34 * st.moonReveal;
     }
 
     if (!reducedMotion && st.reveal > 0.015) {
@@ -475,41 +495,49 @@ export function SenkaimonPanorama({
 
       <DistantSeireiteiSkyline />
 
-      {/* Oversized Radiant Silver Full Moon + Multi-Layer Atmospheric Halo (upper-right sky) */}
-      <group name="landing-giant-moon" position={[19.0, 30.0, -96.0]}>
+      {/* Oversized Crimson-Haloed Full Moon + Multi-Layer Atmospheric Corona (unveils Act III–IV) */}
+      <group
+        ref={moonGroupRef}
+        name="landing-giant-moon"
+        position={[19.0, 30.0, -96.0]}
+        visible={false}
+      >
         <mesh>
           <sphereGeometry args={[9.6, 36, 36]} />
           <meshBasicMaterial
-            color="#F5F8FF"
+            ref={moonDiskMatRef}
+            color="#FFF2F4"
             map={moonTex ?? undefined}
+            transparent
+            opacity={0}
             fog={false}
           />
         </mesh>
 
-        {/* Smooth Inner Lunar Corona */}
+        {/* Smooth Inner Crimson-Tinted Lunar Corona */}
         <mesh position={[0, 0, -1.0]}>
-          <planeGeometry args={[28, 28]} />
+          <planeGeometry args={[30, 30]} />
           <meshBasicMaterial
             ref={moonHaloMatRef}
-            color="#9AB8E8"
+            color="#D4364E"
             map={glowTex ?? undefined}
             transparent
-            opacity={0.48}
+            opacity={0}
             depthWrite={false}
             fog={false}
             blending={THREE.AdditiveBlending}
           />
         </mesh>
 
-        {/* Broad Outer Moonlit Atmospheric Wash */}
+        {/* Broad Outer Crimson-Mist Atmospheric Wash */}
         <mesh position={[0, 0, -2.0]}>
-          <planeGeometry args={[54, 54]} />
+          <planeGeometry args={[58, 58]} />
           <meshBasicMaterial
             ref={moonOuterHaloMatRef}
-            color="#7E97C4"
+            color="#CC142C"
             map={glowTex ?? undefined}
             transparent
-            opacity={0.24}
+            opacity={0}
             depthWrite={false}
             fog={false}
             blending={THREE.AdditiveBlending}
@@ -517,14 +545,15 @@ export function SenkaimonPanorama({
         </mesh>
       </group>
 
-      {/* High-Altitude Moonlit Starfield */}
+      {/* High-Altitude Starfield (unveils smoothly after Act I crimson curtain) */}
       <points geometry={starGeometry}>
         <pointsMaterial
-          color="#D2DDF5"
+          ref={starsMatRef}
+          color="#F0CBD4"
           size={0.58}
           sizeAttenuation
           transparent
-          opacity={0.62}
+          opacity={0}
           fog={false}
           depthWrite={false}
         />

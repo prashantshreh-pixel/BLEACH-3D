@@ -18,7 +18,6 @@ import {
   Eye,
   MapPin,
   MousePointerClick,
-  Sparkles,
 } from 'lucide-react';
 import { BleachMark } from '@/components/ui/BleachMark';
 import { SEIREITEI_LANDMARKS } from '@/data';
@@ -77,7 +76,8 @@ const SEIREIMON_FEATURES = [
   {
     id: 'ground-nav',
     icon: MousePointerClick,
-    tag: '01 // MOVEMENT',
+    kanjiNum: '壱',
+    tag: 'MOVEMENT',
     title: 'Click / Tap Ground Navigation',
     description:
       'Tap or click directly onto Seireitei flagstones to glide down the imperial avenue—zero keyboard shortcuts ever required.',
@@ -85,7 +85,8 @@ const SEIREIMON_FEATURES = [
   {
     id: 'orbit-camera',
     icon: Eye,
-    tag: '02 // CAMERA',
+    kanjiNum: '弐',
+    tag: 'CAMERA',
     title: 'Orbit, Zoom & Inspection Camera',
     description:
       'Drag smoothly to orbit the white Sekkiseki bastions, pinch or wheel to zoom, and frame landmarks automatically on focus.',
@@ -93,7 +94,8 @@ const SEIREIMON_FEATURES = [
   {
     id: 'landmarks',
     icon: MapPin,
-    tag: `03 // ${SEIREITEI_LANDMARKS.length} SITES`,
+    kanjiNum: '参',
+    tag: `${SEIREITEI_LANDMARKS.length} LANDMARKS`,
     title: `${SEIREITEI_LANDMARKS.length} Discoverable Seireitei Landmarks`,
     description:
       'Uncover Seireimon, Taishado Hall, Senbonzakura’s shrine, Byakuya’s Sakura Grove, the Chronicle Stele, and Sokyoku Senkaimon.',
@@ -245,20 +247,20 @@ export function LandingIntro() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-void text-white">
-      {/* Persistent Fixed 3D Moonlit Seireitei Backdrop + Atmospheric Fallback Vignette */}
+      {/* Persistent Fixed 3D Crimson Silhouette Backdrop + Atmospheric Fallback */}
       <div className="fixed inset-0 z-0">
-        {/* Sharp atmospheric CSS fallback visible while WebGL initializes or when unavailable */}
+        {/* Rich blood-crimson-to-void CSS fallback visible while WebGL initializes or when unavailable */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 55% at 72% 24%, rgba(200, 216, 240, 0.11) 0%, rgba(181, 18, 36, 0.1) 36%, rgba(7, 7, 7, 0.97) 78%)',
+              'radial-gradient(ellipse 68% 60% at 70% 42%, rgba(168, 16, 36, 0.34) 0%, rgba(38, 3, 8, 0.88) 44%, rgba(7, 7, 7, 0.98) 82%)',
           }}
         />
         <div
           aria-hidden="true"
-          className="noise-veil pointer-events-none absolute inset-0 opacity-50"
+          className="noise-veil pointer-events-none absolute inset-0 opacity-35"
         />
 
         {/* Scroll-Driven 3D WebGL Scene */}
@@ -269,13 +271,13 @@ export function LandingIntro() {
           className="h-full w-full"
         />
 
-        {/* Soft Directional Edge Scrims — keep typography razor sharp while leaving 3D architecture open */}
+        {/* Gentle Left-Side Feather Scrim — keeps right/center crimson 3D silhouette clear & luminous */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(7, 7, 7, 0.72) 0%, rgba(7, 7, 7, 0.24) 44%, rgba(7, 7, 7, 0.14) 78%, rgba(7, 7, 7, 0.52) 100%)',
+              'linear-gradient(90deg, rgba(7, 7, 7, 0.78) 0%, rgba(7, 7, 7, 0.42) 34%, rgba(7, 7, 7, 0.06) 58%, rgba(7, 7, 7, 0) 82%, rgba(7, 7, 7, 0.24) 100%)',
           }}
         />
         <div
@@ -283,7 +285,7 @@ export function LandingIntro() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(7, 7, 7, 0.62) 0%, rgba(7, 7, 7, 0) 20%, rgba(7, 7, 7, 0) 80%, rgba(7, 7, 7, 0.78) 100%)',
+              'linear-gradient(180deg, rgba(7, 7, 7, 0.54) 0%, rgba(7, 7, 7, 0) 16%, rgba(7, 7, 7, 0) 84%, rgba(7, 7, 7, 0.72) 100%)',
           }}
         />
       </div>
@@ -307,25 +309,30 @@ export function LandingIntro() {
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-3.5 sm:px-8">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-white transition-colors hover:text-crimson"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-white transition-colors hover:text-crimson"
           >
             <BleachMark className="h-6 w-6 shrink-0" />
-            <span className="font-display text-xl leading-none tracking-[0.14em] sm:text-2xl">
+            <span className="bleach-title text-lg leading-none tracking-[0.04em] sm:text-xl">
               BLEACH
             </span>
-            <span className="hidden border-l border-border pl-2.5 font-mono-label text-[10px] text-ash sm:inline">
+            <span className="hidden border-l border-border pl-2.5 bleach-serif text-[10px] font-semibold tracking-[0.22em] text-ash uppercase sm:inline">
               REQUIEM OF SOULS
             </span>
           </Link>
 
-          {/* Subtle Active Chapter Indicator (desktop) */}
-          <div className="hidden items-center gap-2 font-mono-label text-[10px] text-ash lg:flex">
-            <span className="text-crimson">{currentChapterMeta.code}</span>
-            <span className="text-border">{'//'}</span>
-            <span className="font-jp text-[11px] tracking-[0.15em] text-white/75">
+          {/* Subtle Active Chapter Seal Indicator (desktop) */}
+          <div className="hidden items-center gap-2 text-ash lg:flex">
+            <span className="font-jp text-sm text-crimson">
+              {currentChapterMeta.code}
+            </span>
+            <span className="text-white/30">・</span>
+            <span className="font-jp text-xs tracking-[0.16em] text-white/85">
               {currentChapterMeta.jpLabel}
             </span>
-            <span className="text-white/90">{currentChapterMeta.label}</span>
+            <span aria-hidden="true" className="mx-0.5 h-3 w-px bg-border/80" />
+            <span className="bleach-serif text-[10px] font-semibold tracking-[0.2em] text-white/90 uppercase">
+              {currentChapterMeta.label}
+            </span>
           </div>
 
           <nav
@@ -368,80 +375,125 @@ export function LandingIntro() {
 
       {/* Four-Act Scroll-Driven 3D Editorial Journey */}
       <main className="relative z-10">
-        {/* ACT I: Hero Title & Entry — Left-aligned so the 3D Zanpakuto & Seireimon own the right half */}
+        {/* ACT I: Hero Title & Entry — Left-aligned Kubo volume title-card framing leaving the right/center 3D crimson silhouette open */}
         <section
           id="act-threshold"
           aria-labelledby="landing-hero-title"
           className="relative flex min-h-screen flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10"
         >
-          <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 sm:px-8 md:pr-36 lg:pr-44">
-            <div className="max-w-xl">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 border border-crimson/75 bg-crimson/15 px-3 py-1 font-mono-label text-[10px] text-white backdrop-blur-sm">
-                  <Sparkles className="h-3 w-3 text-crimson" aria-hidden="true" />
-                  PHASE 1 // SEIREITEI 3D ACTIVE
-                </span>
-                <span className="font-jp text-xs tracking-[0.26em] text-white/65 xl:hidden">
+          <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 sm:px-8 xl:pr-44">
+            <div className="relative flex max-w-xl items-start gap-4 sm:gap-6">
+              {/* Soft localized legibility scrim behind hero copy — keeps lightning & right-center 3D silhouette crystal clear */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-8 -inset-y-8 -z-10"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 92% 86% at 42% 52%, rgba(7, 7, 7, 0.74) 0%, rgba(7, 7, 7, 0.44) 54%, rgba(7, 7, 7, 0) 82%)',
+                }}
+              />
+              {/* Vertical Sumi-Ink Calligraphy Seal (Tite Kubo volume spine accent) */}
+              <div
+                aria-hidden="true"
+                className="hidden select-none flex-col items-center gap-3 pt-1 sm:flex"
+              >
+                <span className="h-8 w-[2px] bg-crimson" />
+                <p className="vertical-jp bleach-brush text-sm text-white/75">
                   死神・魂の鎮魂歌
-                </span>
+                </p>
+                <span className="h-12 w-px bg-white/25" />
               </div>
 
-              <h1
-                id="landing-hero-title"
-                className="mt-5 font-display text-6xl leading-[0.88] tracking-[0.1em] text-white drop-shadow-[0_6px_32px_rgba(7,7,7,0.95)] sm:text-8xl md:text-[6.25rem]"
-              >
-                BLEACH
-                <span className="mt-1.5 block font-heading text-xl font-normal tracking-[0.24em] text-white/90 sm:text-3xl md:text-4xl">
-                  REQUIEM OF SOULS
-                </span>
-              </h1>
+              <div className="min-w-0 flex-1">
+                {/* Authentic Kubo Volume Stamp Eyebrow */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="h-[2px] w-7 shrink-0 bg-crimson"
+                  />
+                  <span className="bleach-brush text-sm text-white/95">
+                    尸魂界篇
+                  </span>
+                  <span className="text-crimson">・</span>
+                  <span className="bleach-serif text-[11px] font-bold tracking-[0.26em] text-white/85 uppercase">
+                    SOUL SOCIETY
+                  </span>
+                </div>
 
-              <div className="my-5 flex items-center gap-3.5 sm:my-6">
-                <div className="h-[2px] w-14 shrink-0 bg-crimson" />
-                <p className="font-jp text-xs tracking-[0.22em] text-white/80 sm:text-sm sm:tracking-[0.28em]">
-                  尸魂界・瀞霊廷 — COURT OF PURE SOULS
+                <h1
+                  id="landing-hero-title"
+                  className="mt-4 text-white"
+                >
+                  <span className="bleach-title block text-5xl sm:text-7xl md:text-[5.25rem]">
+                    BLEACH
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="bleach-slash my-3.5 block w-44 sm:w-64"
+                  />
+                  <span className="bleach-serif block text-lg font-bold tracking-[0.28em] text-white/95 drop-shadow-[0_3px_18px_rgba(7,7,7,0.95)] sm:text-2xl md:text-[1.75rem]">
+                    REQUIEM OF SOULS
+                  </span>
+                </h1>
+
+                {/* Mobile-visible Horizontal Brush Seal */}
+                <p className="bleach-brush mt-3 text-xs tracking-[0.28em] text-white/75 sm:hidden">
+                  死神・魂の鎮魂歌
+                </p>
+
+                <div className="my-5 flex items-center gap-3 sm:my-6">
+                  <div className="h-px w-10 shrink-0 bg-white/35" />
+                  <p className="flex flex-wrap items-baseline gap-2 text-white/85">
+                    <span className="bleach-brush text-sm text-white/90">
+                      尸魂界・瀞霊廷
+                    </span>
+                    <span className="text-crimson">—</span>
+                    <span className="bleach-serif text-xs font-semibold tracking-[0.2em] text-white/80 uppercase">
+                      COURT OF PURE SOULS
+                    </span>
+                  </p>
+                </div>
+
+                <p className="max-w-lg text-sm leading-relaxed text-white/85 drop-shadow-[0_2px_14px_rgba(7,7,7,0.92)] sm:text-base">
+                  Descend through the white gate of Seireimon into an interactive,
+                  moonlit 3D interpretation of Soul Society—or inspect the
+                  complete editorial archive of Captains, Zanpakuto, architecture,
+                  and cosmology with zero WebGL requirement.
+                </p>
+
+                {/* Primary & Secondary Entry CTAs */}
+                <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+                  <Link
+                    href="/explore/seireitei"
+                    onClick={() => useUiStore.getState().setAppMode('explore')}
+                    className="crimson-edge-glow group inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-3 whitespace-nowrap border border-crimson bg-crimson px-7 py-3.5 font-heading text-sm font-bold tracking-[0.18em] text-white uppercase transition-colors hover:bg-blood sm:w-auto"
+                  >
+                    <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Enter Seireitei</span>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+
+                  <Link
+                    href="/characters"
+                    onClick={() => useUiStore.getState().setAppMode('archive')}
+                    className="inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap border border-white/25 bg-obsidian/80 px-6 py-3.5 font-heading text-sm font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-md transition-colors hover:border-white/55 hover:bg-surface/90 sm:w-auto"
+                  >
+                    <BookOpen
+                      className="h-4 w-4 shrink-0 text-crimson"
+                      aria-hidden="true"
+                    />
+                    <span>Archive Mode (No WebGL)</span>
+                  </Link>
+                </div>
+
+                <p className="bleach-serif mt-4 text-[11px] font-semibold tracking-[0.1em] text-white/75">
+                  {SEIREITEI_LANDMARKS.length} Interactive 3D Landmarks ・ Mouse
+                  &amp; Touch Controls ・ No Keyboard Required
                 </p>
               </div>
-
-              <p className="max-w-lg text-sm leading-relaxed text-white/85 drop-shadow-[0_2px_14px_rgba(7,7,7,0.9)] sm:text-base">
-                Descend through the white gate of Seireimon into an interactive,
-                moonlit 3D interpretation of Soul Society—or inspect the
-                complete editorial archive of Captains, Zanpakuto, architecture,
-                and cosmology with zero WebGL requirement.
-              </p>
-
-              {/* Primary & Secondary Entry CTAs */}
-              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
-                <Link
-                  href="/explore/seireitei"
-                  onClick={() => useUiStore.getState().setAppMode('explore')}
-                  className="crimson-edge-glow group inline-flex min-h-[52px] items-center justify-center gap-3 border border-crimson bg-crimson px-7 py-3.5 font-heading text-sm font-medium tracking-[0.18em] text-white uppercase transition-colors hover:bg-blood"
-                >
-                  <Compass className="h-4 w-4" aria-hidden="true" />
-                  <span>Enter Seireitei</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-
-                <Link
-                  href="/characters"
-                  onClick={() => useUiStore.getState().setAppMode('archive')}
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 border border-white/25 bg-obsidian/80 px-6 py-3.5 font-heading text-sm tracking-[0.16em] text-white uppercase backdrop-blur-md transition-colors hover:border-white/55 hover:bg-surface/90"
-                >
-                  <BookOpen
-                    className="h-4 w-4 text-crimson"
-                    aria-hidden="true"
-                  />
-                  <span>Archive Mode (No WebGL)</span>
-                </Link>
-              </div>
-
-              <p className="mt-4 font-mono text-[11px] text-white/70">
-                {SEIREITEI_LANDMARKS.length} interactive 3D landmarks · Mouse
-                &amp; touch controls · No keyboard required
-              </p>
             </div>
           </div>
 
@@ -469,22 +521,24 @@ export function LandingIntro() {
           aria-labelledby="act-seireimon-heading"
           className="relative flex min-h-[105vh] flex-col justify-center py-20 md:justify-end md:pt-28 md:pb-14"
         >
-          <div className="mx-auto flex w-full max-w-[1360px] justify-end px-4 sm:px-8 md:pr-40 lg:pr-44">
+          <div className="mx-auto flex w-full max-w-[1360px] justify-end px-4 sm:px-8 xl:pr-44">
             <div className="w-full max-w-md border border-white/15 bg-obsidian/78 p-5 backdrop-blur-md">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono-label text-[10px] text-white/90">
-                  <span className="text-crimson">ACT 02</span>
-                  <span className="text-border">{'//'}</span>
-                  <span className="font-jp tracking-[0.18em] text-ash">瀞霊門</span>
+                <span className="inline-flex items-baseline gap-2">
+                  <span className="font-jp text-sm text-crimson">第弐幕</span>
+                  <span className="text-white/35">・</span>
+                  <span className="font-jp text-xs tracking-[0.18em] text-white/80">
+                    瀞霊門
+                  </span>
                 </span>
-                <span className="font-mono text-[10px] text-ash">
-                  ZERO KEYBOARD REQUIRED
+                <span className="bleach-serif text-[10px] font-semibold tracking-[0.18em] text-ash uppercase">
+                  MOUSE &amp; TOUCH
                 </span>
               </div>
 
               <h2
                 id="act-seireimon-heading"
-                className="mt-2 font-display text-3xl leading-[0.95] tracking-[0.08em] text-white sm:text-[2.15rem]"
+                className="bleach-title mt-2.5 text-xl leading-[1.12] text-white sm:text-[1.6rem]"
               >
                 PASSING THROUGH THE WHITE GATE
               </h2>
@@ -514,10 +568,16 @@ export function LandingIntro() {
                           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-mono-label text-[9px] text-crimson">
-                            {feature.tag}
+                          <p className="flex items-baseline gap-1.5 text-[10px] text-crimson">
+                            <span className="font-jp text-xs">
+                              {feature.kanjiNum}
+                            </span>
+                            <span className="text-white/35">・</span>
+                            <span className="font-mono-label text-[9px]">
+                              {feature.tag}
+                            </span>
                           </p>
-                          <h3 className="mt-0.5 font-heading text-xs tracking-[0.1em] text-white uppercase sm:text-sm">
+                          <h3 className="mt-0.5 font-heading text-xs font-bold tracking-[0.08em] text-white uppercase sm:text-sm">
                             {feature.title}
                           </h3>
                           <p className="mt-0.5 text-[11px] leading-snug text-white/75">

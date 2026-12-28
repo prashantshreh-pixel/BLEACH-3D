@@ -1,6 +1,7 @@
 export interface LandingChapter {
   index: 0 | 1 | 2 | 3;
   code: string;
+  actSeal: string;
   jpLabel: string;
   label: string;
   sectionId: string;
@@ -10,7 +11,8 @@ export interface LandingChapter {
 export const LANDING_CHAPTERS: readonly LandingChapter[] = [
   {
     index: 0,
-    code: '01',
+    code: '壱',
+    actSeal: '第壱幕',
     jpLabel: '序幕',
     label: 'Threshold',
     sectionId: 'act-threshold',
@@ -18,7 +20,8 @@ export const LANDING_CHAPTERS: readonly LandingChapter[] = [
   },
   {
     index: 1,
-    code: '02',
+    code: '弐',
+    actSeal: '第弐幕',
     jpLabel: '瀞霊門',
     label: 'Seireimon',
     sectionId: 'act-seireimon',
@@ -26,7 +29,8 @@ export const LANDING_CHAPTERS: readonly LandingChapter[] = [
   },
   {
     index: 2,
-    code: '03',
+    code: '参',
+    actSeal: '第参幕',
     jpLabel: '斬魄刀',
     label: 'Sanctuary',
     sectionId: 'act-sanctuary',
@@ -34,7 +38,8 @@ export const LANDING_CHAPTERS: readonly LandingChapter[] = [
   },
   {
     index: 3,
-    code: '04',
+    code: '肆',
+    actSeal: '第肆幕',
     jpLabel: '諸界',
     label: 'Realms',
     sectionId: 'act-realms',

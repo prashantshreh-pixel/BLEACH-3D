@@ -97,10 +97,10 @@ export function SanctuaryOfBlades({
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const scratch = useMemo(
     () => ({
-      primary: new THREE.Color('#B51224'),
-      beam: new THREE.Color('#B9D0F2'),
-      targetPrimary: new THREE.Color('#B51224'),
-      targetBeam: new THREE.Color('#B9D0F2'),
+      primary: new THREE.Color('#CC142C'),
+      beam: new THREE.Color('#E2627A'),
+      targetPrimary: new THREE.Color('#CC142C'),
+      targetBeam: new THREE.Color('#E2627A'),
     }),
     []
   );
@@ -149,8 +149,8 @@ export function SanctuaryOfBlades({
 
     const mMat = new THREE.ShaderMaterial({
       uniforms: {
-        uColor: { value: new THREE.Color('#B9D0F2') },
-        uOpacity: { value: 0.14 },
+        uColor: { value: new THREE.Color('#E2627A') },
+        uOpacity: { value: 0.16 },
       },
       vertexShader: MOONBEAM_VERT,
       fragmentShader: MOONBEAM_FRAG,

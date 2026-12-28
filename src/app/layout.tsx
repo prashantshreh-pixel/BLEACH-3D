@@ -1,45 +1,37 @@
 import type { Metadata, Viewport } from 'next';
 import {
-  Bebas_Neue,
-  IBM_Plex_Mono,
-  Inter,
-  Noto_Sans_JP,
-  Oswald,
+  Dela_Gothic_One,
+  Shippori_Mincho,
+  Yuji_Boku,
+  Zen_Kaku_Gothic_New,
 } from 'next/font/google';
 import './globals.css';
 
-const bebasNeue = Bebas_Neue({
+const delaGothicOne = Dela_Gothic_One({
   subsets: ['latin'],
   weight: '400',
-  variable: '--font-display',
+  variable: '--font-dela-gothic',
   display: 'swap',
 });
 
-const oswald = Oswald({
+const shipporiMincho = Shippori_Mincho({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-heading',
+  weight: ['400', '600', '700', '800'],
+  variable: '--font-shippori-mincho',
   display: 'swap',
 });
 
-const inter = Inter({
+const yujiBoku = Yuji_Boku({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
+  weight: '400',
+  variable: '--font-yuji-boku',
   display: 'swap',
 });
 
-const notoSansJP = Noto_Sans_JP({
+const zenKakuGothicNew = Zen_Kaku_Gothic_New({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
-  variable: '--font-jp',
-  display: 'swap',
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
+  variable: '--font-zen-kaku',
   display: 'swap',
 });
 
@@ -83,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bebasNeue.variable} ${oswald.variable} ${inter.variable} ${notoSansJP.variable} ${ibmPlexMono.variable} dark`}
+      className={`${delaGothicOne.variable} ${shipporiMincho.variable} ${yujiBoku.variable} ${zenKakuGothicNew.variable} dark`}
     >
       <body className="min-h-screen bg-void text-white antialiased selection:bg-crimson selection:text-white">
         {children}

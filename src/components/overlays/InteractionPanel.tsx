@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Flame,
   ScrollText,
-  Sparkles,
   Swords,
   X,
 } from 'lucide-react';
@@ -111,19 +110,28 @@ export function InteractionPanel() {
         }}
       >
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 font-mono-label text-[10px]">
-            <span style={{ color: primary }}>{typeMeta.label}</span>
-            <span className="text-border">{'//'}</span>
-            <span className="font-jp text-ash">{typeMeta.jpLabel}</span>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span
+              className="font-mono-label text-[10px]"
+              style={{ color: primary }}
+            >
+              {typeMeta.label}
+            </span>
+            <span className="text-white/35">・</span>
+            <span className="font-jp text-xs text-white/80">
+              {typeMeta.jpLabel}
+            </span>
             {atmosphereLabel && (
               <>
-                <span className="text-border">·</span>
-                <span className="text-ash">{atmosphereLabel}</span>
+                <span className="text-white/35">・</span>
+                <span className="font-mono-label text-[10px] text-ash">
+                  {atmosphereLabel}
+                </span>
               </>
             )}
           </div>
 
-          <h2 className="mt-1 font-display text-3xl leading-none tracking-[0.08em] text-white">
+          <h2 className="bleach-title mt-1.5 text-2xl leading-[1.1] text-white">
             {resolved.type === 'character' && resolved.data.name}
             {resolved.type === 'location' && resolved.data.name}
             {resolved.type === 'weapon' && resolved.data.name}
@@ -131,7 +139,7 @@ export function InteractionPanel() {
             {resolved.type === 'portal' && resolved.data.name}
           </h2>
 
-          <p className="mt-1 font-jp text-xs text-ash">
+          <p className="bleach-brush mt-1 text-sm text-white/80">
             {resolved.type === 'character' && resolved.data.jpName}
             {resolved.type === 'location' && resolved.data.jpName}
             {resolved.type === 'weapon' && resolved.data.jpName}
@@ -253,8 +261,10 @@ function CharacterBody({
         className="border-l-2 bg-void/60 px-3.5 py-3"
         style={{ borderLeftColor: primary }}
       >
-        <p className="text-sm italic text-white">“{data.quote}”</p>
-        <p className="mt-1.5 font-jp text-xs text-ash">{data.jpQuote}</p>
+        <p className="bleach-serif text-sm tracking-[0.04em] text-white">
+          “{data.quote}”
+        </p>
+        <p className="bleach-brush mt-1.5 text-xs text-ash">{data.jpQuote}</p>
       </blockquote>
 
       <div className="space-y-2">
@@ -264,7 +274,11 @@ function CharacterBody({
 
       <div className="border border-border bg-void/60 p-3.5">
         <div className="flex items-center gap-2 font-mono-label text-[10px] text-ash">
-          <Sparkles className="h-3 w-3" style={{ color: primary }} />
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rotate-45"
+            style={{ backgroundColor: primary }}
+          />
           <span>REIATSU SIGNATURE</span>
         </div>
         <p className="mt-1.5 text-xs text-white">{data.reiatsuSignature}</p>
@@ -509,10 +523,10 @@ function WeaponBody({
         <p className="font-mono-label text-[10px] text-ash">
           SHIKAI RELEASE COMMAND
         </p>
-        <p className="mt-1.5 font-heading text-lg tracking-[0.08em] text-white">
+        <p className="bleach-serif mt-1.5 text-lg font-bold tracking-[0.06em] text-white">
           “{data.releaseCommand}”
         </p>
-        <p className="mt-1 font-jp text-xs" style={{ color: primary }}>
+        <p className="bleach-brush mt-1 text-sm" style={{ color: primary }}>
           {data.jpReleaseCommand}
         </p>
       </div>
@@ -531,14 +545,23 @@ function WeaponBody({
         className="border bg-surface/65 p-4"
         style={{ borderColor: `${primary}66` }}
       >
-        <div className="flex items-center gap-2 font-mono-label text-[10px]">
-          <Flame className="h-3.5 w-3.5" style={{ color: primary }} />
-          <span style={{ color: primary }}>BANKAI // FINAL RELEASE</span>
+        <div className="flex items-center gap-2">
+          <Flame className="h-3.5 w-3.5 shrink-0" style={{ color: primary }} />
+          <span className="font-jp text-xs" style={{ color: primary }}>
+            卍解
+          </span>
+          <span className="text-white/35">・</span>
+          <span
+            className="font-mono-label text-[10px]"
+            style={{ color: primary }}
+          >
+            BANKAI FINAL RELEASE
+          </span>
         </div>
-        <h3 className="mt-1.5 font-display text-2xl tracking-[0.08em] text-white">
+        <h3 className="bleach-title mt-2 text-xl leading-[1.12] text-white">
           {data.bankaiName}
         </h3>
-        <p className="font-jp text-xs" style={{ color: secondary }}>
+        <p className="bleach-brush mt-1 text-sm" style={{ color: secondary }}>
           {data.jpBankaiName}
         </p>
         <p className="mt-2.5 text-xs leading-relaxed text-white/90">

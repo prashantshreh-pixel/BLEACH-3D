@@ -134,7 +134,7 @@ export function Landing3DCanvas({
             fov: 46,
             near: 0.1,
             far: 220,
-            position: [3.2, 2.6, 15.5],
+            position: [0.0, 3.6, 18.2],
           }}
           gl={{
             antialias: qualityPreset !== 'performance',

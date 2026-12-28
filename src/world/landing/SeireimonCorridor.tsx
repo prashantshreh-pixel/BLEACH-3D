@@ -43,21 +43,21 @@ const CORRIDOR_RIBBON_FRAG = /* glsl */ `
 `;
 
 const LANTERN_COORDS: ReadonlyArray<[number, number]> = [
-  [-5.5, 13.5],
-  [5.5, 13.5],
-  [-5.5, 9.2],
-  [5.5, 9.2],
-  [-5.5, 1.0],
-  [5.5, 1.0],
-  [-5.5, -2.6],
-  [5.5, -2.6],
-  [-5.5, -6.2],
-  [5.5, -6.2],
+  [-5.5, 6.2],
+  [5.5, 6.2],
+  [-5.5, 3.6],
+  [5.5, 3.6],
+  [-5.5, -0.4],
+  [5.5, -0.4],
+  [-5.5, -3.6],
+  [5.5, -3.6],
+  [-5.5, -6.8],
+  [5.5, -6.8],
   // Subtle outer courtyard lanterns
-  [-10.2, 7.6],
-  [10.2, 7.6],
-  [-10.4, -0.8],
-  [10.4, -0.8],
+  [-10.2, 5.2],
+  [10.2, 5.2],
+  [-10.4, -2.0],
+  [10.4, -2.0],
 ];
 
 /**
@@ -150,22 +150,22 @@ function FlankingSekkisekiWalls({
 }): JSX.Element {
   return (
     <group name="landing-sekkiseki-walls">
-      {/* Main Southern Fortress Curtain Walls Flanking Seireimon (z = 4.5) */}
+      {/* Main Southern Fortress Curtain Walls Flanking Seireimon (z = 2.0) */}
       {([-1, 1] as const).map((side) => (
-        <group key={`south-wall-${side}`} position={[side * 16.5, 0, 4.5]}>
+        <group key={`south-wall-${side}`} position={[side * 16.5, 0, 2.0]}>
           {/* Dark stone rubble plinth */}
           <mesh position={[0, 0.75, 0]}>
             <boxGeometry args={[21.2, 1.5, 2.25]} />
-            <meshStandardMaterial color="#1E212B" roughness={0.9} metalness={0.08} />
+            <meshStandardMaterial color="#1A151D" roughness={0.9} metalness={0.08} />
           </mesh>
-          {/* Whitewashed Sekkiseki plaster span */}
+          {/* Brooding twilight-crimson Sekkiseki plaster span */}
           <mesh position={[0, 3.05, 0]}>
             <boxGeometry args={[21.0, 3.3, 2.0]} />
             <meshStandardMaterial
-              color="#D5DAE4"
+              color="#9E95A4"
               map={plasterTex ?? undefined}
-              roughness={0.82}
-              metalness={0.05}
+              roughness={0.84}
+              metalness={0.06}
             />
           </mesh>
           {/* Crimson upper fortress stripe */}
@@ -199,17 +199,17 @@ function FlankingSekkisekiWalls({
 
       {/* Receding Corridor Side Monolith Walls framing the Act II lantern passage */}
       {([-1, 1] as const).map((side) => (
-        <group key={`corridor-flank-${side}`} position={[side * 12.2, 0, -2.5]}>
+        <group key={`corridor-flank-${side}`} position={[side * 12.2, 0, -4.2]}>
           <mesh position={[0, 0.65, 0]}>
             <boxGeometry args={[1.6, 1.3, 12.6]} />
-            <meshStandardMaterial color="#1B1E28" roughness={0.88} />
+            <meshStandardMaterial color="#18131B" roughness={0.88} />
           </mesh>
           <mesh position={[0, 2.75, 0]}>
             <boxGeometry args={[1.35, 3.0, 12.4]} />
             <meshStandardMaterial
-              color="#CBD1DE"
+              color="#9890A0"
               map={plasterTex ?? undefined}
-              roughness={0.82}
+              roughness={0.84}
             />
           </mesh>
           <mesh position={[0, 4.42, 0]}>
@@ -258,17 +258,17 @@ export function SeireimonCorridor({
   // Two sweeping crimson slash ribbons arching along the Act II lantern corridor
   const { ribbonGeo1, ribbonGeo2 } = useMemo(() => {
     const curve1 = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-4.2, 1.3, 3.2),
-      new THREE.Vector3(-2.6, 4.35, 0.4),
+      new THREE.Vector3(-4.2, 1.4, 5.2),
+      new THREE.Vector3(-2.6, 4.45, 1.4),
       new THREE.Vector3(2.8, 4.65, -2.8),
-      new THREE.Vector3(4.5, 2.2, -6.4),
+      new THREE.Vector3(4.5, 2.2, -7.0),
     ]);
 
     const curve2 = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(4.4, 1.5, 2.6),
-      new THREE.Vector3(2.5, 4.0, -0.6),
-      new THREE.Vector3(-3.0, 4.4, -3.8),
-      new THREE.Vector3(-4.6, 2.0, -7.2),
+      new THREE.Vector3(4.4, 1.6, 4.4),
+      new THREE.Vector3(2.5, 4.1, 0.6),
+      new THREE.Vector3(-3.0, 4.4, -3.6),
+      new THREE.Vector3(-4.6, 2.0, -7.8),
     ]);
 
     return {
@@ -356,49 +356,49 @@ export function SeireimonCorridor({
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -18]}>
         <planeGeometry args={[120, 120]} />
         <meshStandardMaterial
-          color="#161924"
+          color="#130E15"
           map={slateTextures?.map ?? undefined}
           roughnessMap={slateTextures?.roughnessMap ?? undefined}
-          roughness={0.58}
-          metalness={0.28}
+          roughness={0.56}
+          metalness={0.32}
         />
       </mesh>
 
       {/* Ceremonial Central Processional Avenue Runner */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 2.5]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0.5]}>
         <planeGeometry args={[7.4, 34]} />
         <meshStandardMaterial
-          color="#1D212F"
-          roughness={0.44}
-          metalness={0.34}
+          color="#1A121C"
+          roughness={0.42}
+          metalness={0.38}
         />
       </mesh>
 
-      {/* Subtle White-Stone Curb Borders Framing the Processional Road */}
+      {/* Subtle Dark-Granite Curb Borders Framing the Processional Road */}
       {([-3.8, 3.8] as const).map((xCurb) => (
-        <mesh key={xCurb} position={[xCurb, 0.06, 2.5]}>
+        <mesh key={xCurb} position={[xCurb, 0.06, 0.5]}>
           <boxGeometry args={[0.24, 0.12, 34]} />
-          <meshStandardMaterial color="#8E96A8" roughness={0.76} metalness={0.12} />
+          <meshStandardMaterial color="#686070" roughness={0.78} metalness={0.14} />
         </mesh>
       ))}
 
-      {/* Monumental Seireimon Torii Gate (z = 4.5, clear opening x: -4.6 .. +4.6) */}
-      <group name="landing-seireimon-gate" position={[0, 0, 4.5]}>
+      {/* Monumental Seireimon Torii Gate (z = 2.0, clear opening x: -4.6 .. +4.6) */}
+      <group name="landing-seireimon-gate" position={[0, 0, 2.0]}>
         {/* Twin Monumental Gate Piers */}
         {([-1, 1] as const).map((side) => (
           <group key={side} position={[side * 5.25, 0, 0]}>
             {/* Heavy dark stone pier base */}
             <mesh position={[0, 0.72, 0]}>
               <boxGeometry args={[1.55, 1.44, 3.3]} />
-              <meshStandardMaterial color="#20232F" roughness={0.88} />
+              <meshStandardMaterial color="#1B161E" roughness={0.88} />
             </mesh>
-            {/* Whitewashed Sekkiseki main pier */}
+            {/* Twilight-lit Sekkiseki main pier */}
             <mesh position={[0, 3.45, 0]}>
               <boxGeometry args={[1.32, 4.25, 2.95]} />
               <meshStandardMaterial
-                color="#E0E5EE"
+                color="#B0A8B6"
                 map={plasterTex ?? undefined}
-                roughness={0.78}
+                roughness={0.8}
               />
             </mesh>
             {/* Front & rear lacquered obsidian-crimson gate columns */}

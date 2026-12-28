@@ -8,11 +8,13 @@ import {
   clamp01,
   dampFactor,
   sampleCameraTrack,
+  smoothstep,
 } from './landingConfig';
 
 export interface LandingCameraRigProps {
   scrollProgressRef: RefObject<number>;
   scrollVelocityRef: RefObject<number>;
+  pointerRef: RefObject<{ x: number; y: number }>;
   reducedMotion: boolean;
 }
 
@@ -21,14 +23,15 @@ const BASE_FOV = 46;
 /**
  * 4-Act Scroll-Driven Camera Rig with zero React re-renders per frame.
  * Combines smooth Catmull-Rom spline choreography, subtle velocity banking/FOV kick,
- * and passive window pointer parallax so the 3D scene feels vividly alive at all times.
+ * and enhanced Act I stereoscopic pointer orbit so the 3D depth separation between
+ * foreground lightning, 3D relief silhouette, and crimson void feels vividly tactile.
  */
 export function LandingCameraRig({
   scrollProgressRef,
   scrollVelocityRef,
+  pointerRef,
   reducedMotion,
 }: LandingCameraRigProps): null {
-  const pointerTargetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const smoothedPointerRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const smoothedProgressRef = useRef<number>(0);
   const smoothedVelocityRef = useRef<number>(0);
@@ -36,8 +39,8 @@ export function LandingCameraRig({
   const smoothedFovRef = useRef<number>(BASE_FOV);
 
   const scratchRef = useRef({
-    pos: new THREE.Vector3(2.8, 2.4, 15.5),
-    look: new THREE.Vector3(1.2, 2.6, 2.0),
+    pos: new THREE.Vector3(0.0, 3.6, 18.2),
+    look: new THREE.Vector3(0.0, 3.55, 10.0),
     forward: new THREE.Vector3(),
     right: new THREE.Vector3(),
     up: new THREE.Vector3(0, 1, 0),
@@ -48,31 +51,6 @@ export function LandingCameraRig({
   useEffect(() => {
     smoothedProgressRef.current = clamp01(scrollProgressRef.current ?? 0);
   }, [scrollProgressRef]);
-
-  // Passive window pointermove listener works even though Canvas is pointer-events-none
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
-      const nx = (event.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-      const ny = -((event.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
-      pointerTargetRef.current.x = Math.max(-1, Math.min(1, nx));
-      pointerTargetRef.current.y = Math.max(-1, Math.min(1, ny));
-    };
-
-    const handlePointerLeave = () => {
-      pointerTargetRef.current.x = 0;
-      pointerTargetRef.current.y = 0;
-    };
-
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('pointerleave', handlePointerLeave, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerleave', handlePointerLeave);
-    };
-  }, []);
 
   useFrame((state, delta) => {
     const { camera } = state;
@@ -94,8 +72,8 @@ export function LandingCameraRig({
       (clampedVel - smoothedVelocityRef.current) * velAlpha;
 
     const ptrAlpha = dampFactor(4.5, delta);
-    const targetPtrX = reducedMotion ? 0 : pointerTargetRef.current.x;
-    const targetPtrY = reducedMotion ? 0 : pointerTargetRef.current.y;
+    const targetPtrX = reducedMotion ? 0 : (pointerRef.current?.x ?? 0);
+    const targetPtrY = reducedMotion ? 0 : (pointerRef.current?.y ?? 0);
     smoothedPointerRef.current.x +=
       (targetPtrX - smoothedPointerRef.current.x) * ptrAlpha;
     smoothedPointerRef.current.y +=
@@ -103,30 +81,33 @@ export function LandingCameraRig({
 
     sampleCameraTrack(smoothedProgressRef.current, scratch.pos, scratch.look);
 
-    // Subtle organic breathing motion in idle Hero state (disabled under reducedMotion)
+    // Subtle organic breathing & gentle orbital sway in idle Hero state (disabled under reducedMotion)
     const elapsed = state.clock.getElapsedTime();
+    const act1Factor = 1.0 - smoothstep(0.22, 0.45, smoothedProgressRef.current);
     if (!reducedMotion) {
-      scratch.pos.y += Math.sin(elapsed * 0.65) * 0.06;
-      scratch.pos.x += Math.cos(elapsed * 0.45) * 0.05;
+      scratch.pos.y += Math.sin(elapsed * 0.62) * (0.055 + act1Factor * 0.045);
+      scratch.pos.x += Math.cos(elapsed * 0.48) * (0.05 + act1Factor * 0.14);
     }
 
-    // Compute camera basis vectors for smooth horizontal/vertical parallax (±0.65m X, ±0.35m Y)
+    // Compute camera basis vectors for stereoscopic horizontal/vertical parallax orbit
     scratch.forward.subVectors(scratch.look, scratch.pos).normalize();
     scratch.right.crossVectors(scratch.forward, scratch.worldUp).normalize();
     scratch.up.crossVectors(scratch.right, scratch.forward).normalize();
 
-    const parallaxX = smoothedPointerRef.current.x * 0.65;
-    const parallaxY = smoothedPointerRef.current.y * 0.35;
+    const ampX = 0.58 + act1Factor * 0.34;
+    const ampY = 0.32 + act1Factor * 0.14;
+    const parallaxX = smoothedPointerRef.current.x * ampX;
+    const parallaxY = smoothedPointerRef.current.y * ampY;
 
     camera.position
       .copy(scratch.pos)
       .addScaledVector(scratch.right, parallaxX)
       .addScaledVector(scratch.up, parallaxY);
 
-    // Subtle complementary target shift so parallax reveals true 3D depth
+    // Subtle complementary target shift so camera orbits cleanly around the 3D silhouette stage
     scratch.look
-      .addScaledVector(scratch.right, parallaxX * 0.22)
-      .addScaledVector(scratch.up, parallaxY * 0.18);
+      .addScaledVector(scratch.right, parallaxX * 0.18)
+      .addScaledVector(scratch.up, parallaxY * 0.16);
 
     camera.lookAt(scratch.look);
 
@@ -137,7 +118,7 @@ export function LandingCameraRig({
           -0.068,
           Math.min(
             0.068,
-            -smoothedVelocityRef.current * 0.095 - smoothedPointerRef.current.x * 0.014
+            -smoothedVelocityRef.current * 0.092 - smoothedPointerRef.current.x * 0.016
           )
         );
     smoothedRollRef.current +=
@@ -149,7 +130,7 @@ export function LandingCameraRig({
     // Subtle Shunpo FOV kick on swift scroll surges (disabled under reducedMotion)
     const targetFov = reducedMotion
       ? BASE_FOV
-      : BASE_FOV + Math.min(3.4, Math.abs(smoothedVelocityRef.current) * 5.2);
+      : BASE_FOV + Math.min(3.6, Math.abs(smoothedVelocityRef.current) * 5.4);
     smoothedFovRef.current +=
       (targetFov - smoothedFovRef.current) * dampFactor(5.5, delta);
     applyCameraFov(camera, smoothedFovRef.current);

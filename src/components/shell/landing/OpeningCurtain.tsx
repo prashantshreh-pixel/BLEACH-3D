@@ -32,14 +32,14 @@ export function OpeningCurtain({ fading, onSkip }: OpeningCurtainProps) {
 
       <div className="flex flex-col items-center">
         <BleachMark className="h-12 w-12 text-white" />
-        <p className="mt-5 font-jp text-base tracking-[0.38em] text-white/85 sm:text-lg">
+        <p className="bleach-brush mt-5 text-lg tracking-[0.34em] text-white/90 sm:text-xl">
           死神・魂の鎮魂歌
         </p>
-        <div className="editorial-hairline my-4 w-56" />
-        <p className="font-display text-5xl tracking-[0.22em] text-white sm:text-7xl">
+        <div className="bleach-slash my-4 w-56" />
+        <p className="bleach-title text-4xl tracking-[0.06em] text-white sm:text-6xl">
           BLEACH
         </p>
-        <p className="mt-1 font-mono-label text-xs text-crimson">
+        <p className="bleach-serif mt-2.5 text-xs font-bold tracking-[0.34em] text-crimson uppercase sm:text-sm">
           REQUIEM OF SOULS
         </p>
       </div>

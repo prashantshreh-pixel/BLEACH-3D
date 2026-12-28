@@ -5,8 +5,8 @@ interface BleachMarkProps extends SVGProps<SVGSVGElement> {
 }
 
 /**
- * Original geometric diamond-and-gate sigil evoking Soul Society architecture
- * and editorial crest framing.
+ * Original razor-cut Soul Society crest evoking Shinigami combat-pass geometry
+ * and Tite Kubo manga volume framing.
  */
 export function BleachMark({
   accent = '#B51224',
@@ -22,17 +22,33 @@ export function BleachMark({
       className={className}
       {...props}
     >
+      {/* Outer angular Soul Society diamond crest */}
       <path
         d="M16 2L30 16L16 30L2 16L16 2Z"
         stroke="currentColor"
-        strokeWidth="1.25"
+        strokeWidth="1.4"
       />
+      {/* Inner recessed seal frame */}
       <path
-        d="M16 7L25 16L16 25L7 16L16 7Z"
-        stroke={accent}
-        strokeWidth="1.25"
+        d="M16 8.5L23.5 16L16 23.5L8.5 16L16 8.5Z"
+        stroke="currentColor"
+        strokeOpacity="0.55"
+        strokeWidth="1"
       />
-      <path d="M16 11V21M11 16H21" stroke="currentColor" strokeWidth="1.25" />
+      {/* Razor crimson blade-slash diagonal cut */}
+      <path
+        d="M6.5 25.5L25.5 6.5"
+        stroke={accent}
+        strokeWidth="2.1"
+        strokeLinecap="square"
+      />
+      {/* Counter-edge spiritual cross mark */}
+      <path
+        d="M12.5 12.5L19.5 19.5"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="square"
+      />
     </svg>
   );
 }
