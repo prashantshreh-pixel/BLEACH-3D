@@ -1,14 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Compass, ScrollText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ScrollText } from 'lucide-react';
 import { ArchiveShell } from '@/components/archive/ArchiveShell';
 import { LOCATIONS, getLocationById, getLoreById } from '@/data';
-import {
-  getExploreLandmarkHref,
-  getLandmarkIdForLocation,
-  getLoreHref,
-} from '@/lib/routes';
+import { getLoreHref } from '@/lib/routes';
 
 interface LocationDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -41,8 +37,6 @@ export default async function LocationDetailPage({
     notFound();
   }
 
-  const landmarkId = getLandmarkIdForLocation(location.id);
-
   return (
     <ArchiveShell>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -53,16 +47,6 @@ export default async function LocationDetailPage({
           <ArrowLeft className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
           <span>Back to Locations</span>
         </Link>
-
-        {landmarkId && (
-          <Link
-            href={getExploreLandmarkHref(landmarkId)}
-            className="crimson-edge-glow inline-flex min-h-[44px] items-center gap-2 border border-crimson bg-crimson px-4 py-2 font-mono-label text-[11px] text-white transition-colors hover:bg-blood"
-          >
-            <Compass className="h-4 w-4" aria-hidden="true" />
-            <span>Locate in Seireitei 3D</span>
-          </Link>
-        )}
       </div>
 
       <article className="border border-border bg-obsidian">

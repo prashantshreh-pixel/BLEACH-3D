@@ -14,15 +14,14 @@ import {
   ArrowDown,
   ArrowRight,
   BookOpen,
-  Compass,
-  Eye,
-  MapPin,
-  MousePointerClick,
+  Landmark,
+  ScrollText,
+  Shield,
+  Swords,
 } from 'lucide-react';
 import { BleachMark } from '@/components/ui/BleachMark';
-import { SEIREITEI_LANDMARKS } from '@/data';
 import { useHydrateStores } from '@/hooks/useHydrateStores';
-import { getExploreLandmarkHref } from '@/lib/routes';
+import { getLocationHref } from '@/lib/routes';
 import { useUiStore } from '@/stores';
 import { ChapterRail } from './landing/ChapterRail';
 import {
@@ -74,31 +73,31 @@ function getReducedMotionServerSnapshot(): boolean {
 
 const SEIREIMON_FEATURES = [
   {
-    id: 'ground-nav',
-    icon: MousePointerClick,
+    id: 'sekkiseki-bastions',
+    icon: Landmark,
     kanjiNum: '壱',
-    tag: 'MOVEMENT',
-    title: 'Click / Tap Ground Navigation',
+    tag: 'ARCHITECTURE',
+    title: 'Seireimon & Sekkiseki Bastions',
     description:
-      'Tap or click directly onto Seireitei flagstones to glide down the imperial avenue—zero keyboard shortcuts ever required.',
+      'Spirit-repelling white stone ramparts and four monumental cardinal gates standing watch around the Court of Pure Souls.',
   },
   {
-    id: 'orbit-camera',
-    icon: Eye,
+    id: 'gotei-divisions',
+    icon: Shield,
     kanjiNum: '弐',
-    tag: 'CAMERA',
-    title: 'Orbit, Zoom & Inspection Camera',
+    tag: 'GOTEI 13',
+    title: 'Thirteen Court Guard Divisions',
     description:
-      'Drag smoothly to orbit the white Sekkiseki bastions, pinch or wheel to zoom, and frame landmarks automatically on focus.',
+      'Captains, noble houses, combat telemetry, and division crests spanning First Division Taishado Hall to the Sixth Division grove.',
   },
   {
-    id: 'landmarks',
-    icon: MapPin,
+    id: 'zanpakuto-cosmology',
+    icon: Swords,
     kanjiNum: '参',
-    tag: `${SEIREITEI_LANDMARKS.length} LANDMARKS`,
-    title: `${SEIREITEI_LANDMARKS.length} Discoverable Seireitei Landmarks`,
+    tag: 'COSMOLOGY',
+    title: 'Zanpakuto & Spiritual Cosmology',
     description:
-      'Uncover Seireimon, Taishado Hall, Senbonzakura’s shrine, Byakuya’s Sakura Grove, the Chronicle Stele, and Sokyoku Senkaimon.',
+      'Shikai incantations, Bankai releases, and deep chronicles covering Asauchi forging, Reishi balance, and Senkaimon transit.',
   },
 ] as const;
 
@@ -346,21 +345,19 @@ export function LandingIntro() {
               About
             </Link>
             <Link
-              href="/characters"
+              href="/locations"
               onClick={() => useUiStore.getState().setAppMode('archive')}
-              className="inline-flex min-h-[44px] items-center gap-1.5 border border-border/90 bg-obsidian/80 px-2.5 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-crimson sm:px-3.5 sm:text-[11px]"
+              className="inline-flex min-h-[44px] items-center px-2 font-mono-label text-[10px] text-ash transition-colors hover:text-white sm:px-3 sm:text-[11px]"
             >
-              <BookOpen className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
-              <span>Archive</span>
+              Locations
             </Link>
             <Link
-              href="/explore/seireitei"
-              onClick={() => useUiStore.getState().setAppMode('explore')}
+              href="/characters"
+              onClick={() => useUiStore.getState().setAppMode('archive')}
               className="inline-flex min-h-[44px] items-center gap-1.5 border border-crimson bg-crimson px-3 py-2 font-mono-label text-[10px] font-medium text-white transition-colors hover:bg-blood sm:px-4 sm:text-[11px]"
             >
-              <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="sm:hidden">Seireitei</span>
-              <span className="hidden sm:inline">Enter Seireitei</span>
+              <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Archive</span>
             </Link>
           </nav>
         </div>
@@ -455,21 +452,21 @@ export function LandingIntro() {
                 </div>
 
                 <p className="max-w-lg text-sm leading-relaxed text-white/85 drop-shadow-[0_2px_14px_rgba(7,7,7,0.92)] sm:text-base">
-                  Descend through the white gate of Seireimon into an interactive,
-                  moonlit 3D interpretation of Soul Society—or inspect the
-                  complete editorial archive of Captains, Zanpakuto, architecture,
-                  and cosmology with zero WebGL requirement.
+                  Descend through the white gate of Seireimon in a four-act 3D
+                  visual chronicle of Soul Society—and explore the complete
+                  editorial archive of Gotei 13 Captains, Zanpakuto blades,
+                  Seireitei architecture, and cosmology.
                 </p>
 
                 {/* Primary & Secondary Entry CTAs */}
                 <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
                   <Link
-                    href="/explore/seireitei"
-                    onClick={() => useUiStore.getState().setAppMode('explore')}
+                    href="/characters"
+                    onClick={() => useUiStore.getState().setAppMode('archive')}
                     className="crimson-edge-glow group inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-3 whitespace-nowrap border border-crimson bg-crimson px-7 py-3.5 font-heading text-sm font-bold tracking-[0.18em] text-white uppercase transition-colors hover:bg-blood sm:w-auto"
                   >
-                    <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Enter Seireitei</span>
+                    <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Enter the Archive</span>
                     <ArrowRight
                       className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
@@ -477,21 +474,20 @@ export function LandingIntro() {
                   </Link>
 
                   <Link
-                    href="/characters"
+                    href="/lore"
                     onClick={() => useUiStore.getState().setAppMode('archive')}
                     className="inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap border border-white/25 bg-obsidian/80 px-6 py-3.5 font-heading text-sm font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-md transition-colors hover:border-white/55 hover:bg-surface/90 sm:w-auto"
                   >
-                    <BookOpen
+                    <ScrollText
                       className="h-4 w-4 shrink-0 text-crimson"
                       aria-hidden="true"
                     />
-                    <span>Archive Mode (No WebGL)</span>
+                    <span>Read Chronicles</span>
                   </Link>
                 </div>
 
                 <p className="bleach-serif mt-4 text-[11px] font-semibold tracking-[0.04em] text-white/75 sm:text-xs">
-                  {SEIREITEI_LANDMARKS.length} Interactive 3D Landmarks ・ Mouse
-                  &amp; Touch Controls ・ No Keyboard Required
+                  Captains ・ Zanpakuto ・ Seireitei Lore &amp; Realms
                 </p>
               </div>
             </div>
@@ -532,7 +528,7 @@ export function LandingIntro() {
                   </span>
                 </span>
                 <span className="bleach-serif text-[10px] font-semibold tracking-[0.18em] text-ash uppercase">
-                  MOUSE &amp; TOUCH
+                  SOUL SOCIETY LORE
                 </span>
               </div>
 
@@ -546,9 +542,9 @@ export function LandingIntro() {
               <div className="editorial-hairline my-2.5" />
 
               <p className="text-xs leading-relaxed text-white/80">
-                Built for effortless mouse and touch exploration. Glide past
-                Sekkiseki bastions and glowing stone lanterns to inspect every
-                landmark inside Seireitei at your own pace.
+                Behind the spirit-repelling Sekkiseki ramparts and moonlit stone
+                lanterns lies the ceremonial heart of Soul Society—indexed in
+                architectural, military, and spiritual dossiers.
               </p>
 
               {/* 3 Interactive-Tilt Feature Chips */}
@@ -590,15 +586,15 @@ export function LandingIntro() {
                 })}
               </div>
 
-              {/* Direct Deep-Link to Seireimon Gate in 3D */}
+              {/* Direct Link to Seireimon Architectural Dossier */}
               <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3.5 sm:flex-nowrap">
                 <Link
-                  href={getExploreLandmarkHref('seireimon-gate')}
-                  onClick={() => useUiStore.getState().setAppMode('explore')}
+                  href={getLocationHref('seireimon-gate')}
+                  onClick={() => useUiStore.getState().setAppMode('archive')}
                   className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap border border-crimson/80 bg-crimson/15 px-3 py-2 font-mono-label text-[10px] text-white transition-colors hover:bg-crimson"
                 >
-                  <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Approach Seireimon</span>
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Seireimon Dossier</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"

@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Compass } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { BleachMark } from '@/components/ui/BleachMark';
 import { useHydrateStores } from '@/hooks/useHydrateStores';
 import { useUiStore } from '@/stores';
@@ -94,14 +94,13 @@ export function ArchiveShell({ children }: ArchiveShellProps) {
             })}
           </nav>
 
-          {/* Prominent 3D Explore CTA */}
+          {/* Prominent 3D Showcase Return CTA */}
           <Link
-            href="/explore/seireitei"
-            onClick={() => useUiStore.getState().setAppMode('explore')}
+            href="/"
             className="order-2 inline-flex min-h-[40px] items-center gap-2 border border-crimson bg-crimson px-3.5 py-2 font-mono-label text-[11px] text-white transition-colors hover:bg-blood md:order-3"
           >
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Explore Seireitei 3D</span>
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>3D Showcase</span>
           </Link>
         </div>
       </header>
@@ -122,11 +121,11 @@ export function ArchiveShell({ children }: ArchiveShellProps) {
             BLEACH is © Tite Kubo / Shueisha, TV Tokyo, dentsu, Pierrot.
           </p>
           <div className="flex shrink-0 flex-wrap items-center gap-4 font-mono-label text-[10px]">
-            <Link href="/explore/seireitei" className="text-crimson hover:underline">
-              Enter 3D Seireitei
+            <Link href="/" className="text-crimson hover:underline">
+              3D Showcase
             </Link>
             <Link href="/about" className="text-ash hover:text-white">
-              Controls & Legal
+              About &amp; Legal
             </Link>
           </div>
         </div>

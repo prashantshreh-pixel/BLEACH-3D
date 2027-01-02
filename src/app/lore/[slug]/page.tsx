@@ -1,13 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Compass, ScrollText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ScrollText } from 'lucide-react';
 import { ArchiveShell } from '@/components/archive/ArchiveShell';
 import { LORE_ENTRIES, getLoreById } from '@/data';
-import {
-  getExploreLandmarkHref,
-  resolveRelatedEntityLink,
-} from '@/lib/routes';
+import { resolveRelatedEntityLink } from '@/lib/routes';
 
 interface LoreDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -52,16 +49,6 @@ export default async function LoreDetailPage({ params }: LoreDetailPageProps) {
           <ArrowLeft className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
           <span>Back to Chronicles</span>
         </Link>
-
-        {entry.id === 'seireitei-architecture' && (
-          <Link
-            href={getExploreLandmarkHref('central-stele')}
-            className="inline-flex min-h-[40px] items-center gap-2 border border-crimson bg-crimson/15 px-3.5 py-2 font-mono-label text-[11px] text-white transition-colors hover:bg-crimson"
-          >
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Visit Chronicle Stele in 3D</span>
-          </Link>
-        )}
       </div>
 
       <article className="border border-border bg-obsidian">

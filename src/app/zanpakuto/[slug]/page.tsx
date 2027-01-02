@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
-  Compass,
   Flame,
   Swords,
   User,
@@ -13,7 +12,6 @@ import { ArchiveShell } from '@/components/archive/ArchiveShell';
 import { ZANPAKUTO, getCharacterById, getZanpakutoById } from '@/data';
 import {
   getCharacterHref,
-  getExploreLandmarkHref,
   getZanpakutoHref,
 } from '@/lib/routes';
 
@@ -65,16 +63,6 @@ export default async function ZanpakutoDetailPage({
           <ArrowLeft className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
           <span>Back to Zanpakuto</span>
         </Link>
-
-        {blade.id === 'senbonzakura' && (
-          <Link
-            href={getExploreLandmarkHref('zanpakuto-pedestal')}
-            className="inline-flex min-h-[40px] items-center gap-2 border border-crimson bg-crimson/15 px-3.5 py-2 font-mono-label text-[11px] text-white transition-colors hover:bg-crimson"
-          >
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Inspect Blade Shrine in 3D</span>
-          </Link>
-        )}
       </div>
 
       <article className="border border-border bg-obsidian">

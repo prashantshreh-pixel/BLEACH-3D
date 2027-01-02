@@ -2,10 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Compass } from 'lucide-react';
-import { StatusBadge } from '@/components/ui/StatusBadge';
+import { ArrowRight, BookOpen, MapPin } from 'lucide-react';
 import { WORLDS } from '@/data';
-import { getExploreWorldHref } from '@/lib/routes';
+import { getLocationHref } from '@/lib/routes';
 import { useUiStore } from '@/stores';
 import { REALM_ATTUNEMENT_COLORS } from './constants';
 import { TiltCard } from './TiltCard';
@@ -94,7 +93,7 @@ export function RealmsShowcase({
               )}
             </div>
             <span className="inline-flex items-center border border-white/15 bg-void/80 px-2.5 py-0.5 font-mono-label text-[10px] text-white/85 backdrop-blur-md whitespace-nowrap">
-              1 EXPLORABLE 3D ・ 2 PREVIEW ・ 2 LOCKED
+              {WORLDS.length} REALMS INDEXED ・ ARCHIVE ACTIVE
             </span>
           </div>
         </div>
@@ -102,13 +101,16 @@ export function RealmsShowcase({
         {/* 5 Interactive Realm Cards with 3D Tilt & Live 3D Portal Lighting Link */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
           {WORLDS.map((world) => {
-            const isExplorable = world.status === 'available';
+            const isPrimaryRealm = world.id === 'seireitei';
             const isAttuned = attunedRealmId === world.id;
             const palette = REALM_ATTUNEMENT_COLORS[world.id] ?? {
               primary: world.accentColor,
               secondary: '#F5F5F5',
               resonanceLabel: world.realm,
             };
+            const realmHref = isPrimaryRealm
+              ? getLocationHref('seireimon-gate')
+              : '/locations';
 
             return (
               <TiltCard
@@ -121,16 +123,12 @@ export function RealmsShowcase({
                 className="h-full"
               >
                 <Link
-                  href={getExploreWorldHref(world.id)}
+                  href={realmHref}
                   onFocus={() => handleRealmEnter(world.id)}
                   onBlur={handleRealmLeave}
-                  onClick={() => {
-                    if (isExplorable) {
-                      useUiStore.getState().setAppMode('explore');
-                    }
-                  }}
+                  onClick={() => useUiStore.getState().setAppMode('archive')}
                   className={`group relative flex h-full min-h-[132px] flex-col justify-between border p-3.5 backdrop-blur-md transition-colors ${
-                    isExplorable
+                    isPrimaryRealm
                       ? 'border-crimson/80 bg-obsidian/84 hover:border-crimson hover:bg-surface/92'
                       : 'border-white/15 bg-obsidian/76 hover:border-white/40 hover:bg-obsidian/90'
                   }`}
@@ -154,7 +152,21 @@ export function RealmsShowcase({
                       <span className="bleach-brush text-sm text-white/80">
                         {world.jpName}
                       </span>
-                      <StatusBadge status={world.status} />
+                      <span
+                        className={`inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono-label text-[9px] leading-none tracking-[0.14em] ${
+                          isPrimaryRealm
+                            ? 'border-crimson/80 bg-crimson/15 text-white'
+                            : 'border-white/25 bg-void/70 text-ash'
+                        }`}
+                      >
+                        {isPrimaryRealm && (
+                          <span
+                            className="h-1.5 w-1.5 bg-crimson"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {isPrimaryRealm ? 'ARCHIVE ACTIVE' : 'REALM DOSSIER'}
+                      </span>
                     </div>
 
                     <h3 className="mt-2 font-heading text-sm font-bold tracking-[0.08em] text-white uppercase sm:text-base">
@@ -180,7 +192,7 @@ export function RealmsShowcase({
           })}
         </div>
 
-        {/* Final Prominent Launch CTA Strip */}
+        {/* Final Prominent Archive CTA Strip */}
         <div className="mt-5 border border-crimson/55 bg-obsidian/84 px-4 py-4 backdrop-blur-md sm:px-5 sm:py-4">
           <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -188,26 +200,26 @@ export function RealmsShowcase({
                 <span className="font-jp text-xs">穿界門開放</span>
                 <span className="text-white/35">・</span>
                 <span className="font-mono-label text-[10px]">
-                  MOUSE &amp; TOUCH 3D EXPERIENCE
+                  SOUL SOCIETY EDITORIAL ARCHIVE
                 </span>
               </p>
               <h3 className="mt-1 font-heading text-xl font-bold tracking-[0.1em] text-white uppercase sm:text-2xl">
-                CROSS THE THRESHOLD INTO SEIREITEI
+                ENTER THE SOUL SOCIETY ARCHIVE
               </h3>
               <p className="mt-0.5 text-xs text-white/75">
-                Explore the moonlit courtyard in real-time 3D or inspect every
-                Captain, Zanpakuto, and Chronicle directly in Archive Mode.
+                Inspect every Captain profile, Zanpakuto release entry,
+                Seireitei location dossier, and foundational chronicle.
               </p>
             </div>
 
             <div className="flex flex-col gap-2.5 sm:flex-row sm:shrink-0">
               <Link
-                href="/explore/seireitei"
-                onClick={() => useUiStore.getState().setAppMode('explore')}
+                href="/characters"
+                onClick={() => useUiStore.getState().setAppMode('archive')}
                 className="crimson-edge-glow group inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-crimson bg-crimson px-5 py-2.5 font-heading text-sm font-bold tracking-[0.16em] text-white uppercase transition-colors hover:bg-blood"
               >
-                <Compass className="h-4 w-4" aria-hidden="true" />
-                <span>Enter Seireitei 3D</span>
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                <span>Open Character Archive</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -215,12 +227,12 @@ export function RealmsShowcase({
               </Link>
 
               <Link
-                href="/characters"
+                href="/locations"
                 onClick={() => useUiStore.getState().setAppMode('archive')}
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-white/25 bg-void/80 px-5 py-2.5 font-heading text-sm font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:border-white/60 hover:bg-surface"
               >
-                <BookOpen className="h-4 w-4 text-crimson" aria-hidden="true" />
-                <span>Browse Full Archive</span>
+                <MapPin className="h-4 w-4 text-crimson" aria-hidden="true" />
+                <span>Browse Locations</span>
               </Link>
             </div>
           </div>
@@ -235,15 +247,15 @@ export function RealmsShowcase({
               UNOFFICIAL FAN PROJECT
             </strong>{' '}
             — Non-commercial tribute. BLEACH is © Tite Kubo / Shueisha, TV
-            Tokyo, dentsu, Pierrot. All 3D geometry &amp; ambient audio are
-            original procedural works.
+            Tokyo, dentsu, Pierrot. All 3D visuals &amp; shaders are original
+            works.
           </p>
           <div className="flex shrink-0 flex-wrap items-center gap-4 font-mono-label text-[10px]">
             <Link
               href="/about"
               className="inline-flex min-h-[44px] items-center text-ash transition-colors hover:text-white"
             >
-              Controls &amp; Legal
+              About &amp; Legal
             </Link>
             <Link
               href="/locations"

@@ -4,13 +4,11 @@ import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
-  Compass,
   Shield,
   Sparkles,
   Swords,
 } from 'lucide-react';
 import { ArchiveShell } from '@/components/archive/ArchiveShell';
-import { StatusBadge } from '@/components/ui/StatusBadge';
 import {
   CHARACTERS,
   getCharacterById,
@@ -20,8 +18,7 @@ import {
 } from '@/data';
 import {
   getCharacterHref,
-  getExploreLandmarkHref,
-  getExploreWorldHref,
+  getLocationHref,
   getZanpakutoHref,
 } from '@/lib/routes';
 import type { CombatProfile } from '@/types';
@@ -90,16 +87,6 @@ export default async function CharacterDetailPage({
           <ArrowLeft className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
           <span>Back to Characters</span>
         </Link>
-
-        {character.id === 'byakuya-kuchiki' && (
-          <Link
-            href={getExploreLandmarkHref('byakuya-encounter')}
-            className="inline-flex min-h-[40px] items-center gap-2 border border-crimson bg-crimson/15 px-3.5 py-2 font-mono-label text-[11px] text-white transition-colors hover:bg-crimson"
-          >
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Encounter in Seireitei 3D</span>
-          </Link>
-        )}
       </div>
 
       {/* Hero Dossier Banner with Section 7.5 Dynamic Atmosphere */}
@@ -358,10 +345,15 @@ export default async function CharacterDetailPage({
                 {character.featuredInWorldIds.map((wid) => {
                   const world = getWorldById(wid);
                   if (!world) return null;
+                  const isPrimaryRealm = world.id === 'seireitei';
                   return (
                     <Link
                       key={wid}
-                      href={getExploreWorldHref(world.id)}
+                      href={
+                        isPrimaryRealm
+                          ? getLocationHref('seireimon-gate')
+                          : '/locations'
+                      }
                       className="flex min-h-[44px] items-center justify-between border border-border bg-obsidian px-3.5 py-2 transition-colors hover:border-crimson"
                     >
                       <div>
@@ -372,7 +364,15 @@ export default async function CharacterDetailPage({
                           {world.jpName}
                         </p>
                       </div>
-                      <StatusBadge status={world.status} />
+                      <span
+                        className={`inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono-label text-[9px] leading-none tracking-[0.14em] ${
+                          isPrimaryRealm
+                            ? 'border-crimson/80 bg-crimson/15 text-white'
+                            : 'border-border bg-void/80 text-ash'
+                        }`}
+                      >
+                        {isPrimaryRealm ? 'ARCHIVE ACTIVE' : 'REALM DOSSIER'}
+                      </span>
                     </Link>
                   );
                 })}

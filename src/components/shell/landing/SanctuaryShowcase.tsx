@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Compass, ScrollText, Shield, Swords } from 'lucide-react';
+import { ArrowRight, BookOpen, ScrollText, Shield, Swords } from 'lucide-react';
 import {
   getCharacterById,
   getLoreById,
@@ -9,7 +9,6 @@ import {
 } from '@/data';
 import {
   getCharacterHref,
-  getExploreLandmarkHref,
   getLoreHref,
   getZanpakutoHref,
 } from '@/lib/routes';
@@ -36,7 +35,6 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
   const loreAccent = '#B51224';
 
   const setArchiveMode = () => useUiStore.getState().setAppMode('archive');
-  const setExploreMode = () => useUiStore.getState().setAppMode('explore');
 
   return (
     <section
@@ -63,9 +61,9 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
           </h2>
 
           <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/80 drop-shadow-[0_2px_12px_rgba(7,7,7,0.9)]">
-            Every monolith, blade shrine, and Captain encounter inside the 3D
-            courtyard links directly into a structured dossier—explorable in
-            spatial 3D or as an instant WebGL-free editorial archive.
+            Inspect structured editorial dossiers spanning Gotei 13 Captains,
+            Zanpakuto Shikai and Bankai chronicles, and the architectural
+            codices of Soul Society.
           </p>
         </div>
 
@@ -114,22 +112,18 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-border/70 pt-4">
+            <div className="mt-5 border-t border-border/70 pt-4">
               <Link
                 href={getCharacterHref('byakuya-kuchiki')}
                 onClick={setArchiveMode}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 border border-white/25 bg-void/70 px-3 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-[#F4C2C2] hover:bg-[#F4C2C2]/15"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#F4C2C2]/55 bg-[#F4C2C2]/10 px-4 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-[#F4C2C2] hover:bg-[#F4C2C2]/20"
               >
                 <BookOpen className="h-3.5 w-3.5 text-[#F4C2C2]" aria-hidden="true" />
-                <span>Dossier</span>
-              </Link>
-              <Link
-                href={getExploreLandmarkHref('byakuya-encounter')}
-                onClick={setExploreMode}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 border border-[#F4C2C2]/50 bg-[#F4C2C2]/10 px-3 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-[#F4C2C2] hover:bg-[#F4C2C2]/20"
-              >
-                <Compass className="h-3.5 w-3.5 text-[#F4C2C2]" aria-hidden="true" />
-                <span>Locate in 3D</span>
+                <span>Open Captain Dossier</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-[#F4C2C2] transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </TiltCard>
@@ -182,22 +176,18 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-border/70 pt-4">
+            <div className="mt-5 border-t border-border/70 pt-4">
               <Link
                 href={getZanpakutoHref('senbonzakura')}
                 onClick={setArchiveMode}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 border border-white/25 bg-void/70 px-3 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-crimson hover:bg-crimson/15"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-crimson/70 bg-crimson/15 px-4 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-crimson hover:bg-crimson/30"
               >
-                <BookOpen className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
-                <span>Blade Entry</span>
-              </Link>
-              <Link
-                href={getExploreLandmarkHref('zanpakuto-pedestal')}
-                onClick={setExploreMode}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 border border-crimson/70 bg-crimson/15 px-3 py-2 font-mono-label text-[10px] text-white transition-colors hover:bg-crimson/30"
-              >
-                <Compass className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
-                <span>Inspect in 3D</span>
+                <Swords className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
+                <span>Inspect Blade Entry</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-crimson transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </TiltCard>
@@ -248,22 +238,18 @@ export function SanctuaryShowcase({ reducedMotion }: SanctuaryShowcaseProps) {
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-border/70 pt-4">
+            <div className="mt-5 border-t border-border/70 pt-4">
               <Link
                 href={getLoreHref('seireitei-architecture')}
                 onClick={setArchiveMode}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 border border-white/25 bg-void/70 px-3 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-white/60 hover:bg-white/10"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-white/25 bg-void/70 px-4 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-crimson hover:bg-crimson/15"
               >
-                <BookOpen className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
-                <span>Open Archive</span>
-              </Link>
-              <Link
-                href={getExploreLandmarkHref('central-stele')}
-                onClick={setExploreMode}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 border border-border bg-obsidian/90 px-3 py-2 font-mono-label text-[10px] text-white transition-colors hover:border-crimson hover:bg-crimson/15"
-              >
-                <span>Visit Stele</span>
-                <ArrowRight className="h-3 w-3 text-crimson" aria-hidden="true" />
+                <ScrollText className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
+                <span>Read Chronicle</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-crimson transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </TiltCard>

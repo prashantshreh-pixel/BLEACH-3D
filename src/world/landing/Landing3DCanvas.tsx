@@ -14,7 +14,7 @@ import {
 import { Canvas, type RootState } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useUiStore } from '@/stores/ui-store';
-import { detectWebGLSupport } from '@/world/engine/WebGLFallback';
+import { detectWebGLSupport } from './webglSupport';
 import { getLandingQuality } from './landingConfig';
 import { LandingScene } from './LandingScene';
 
